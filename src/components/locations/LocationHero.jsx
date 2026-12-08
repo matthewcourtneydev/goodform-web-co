@@ -11,7 +11,15 @@ import styles from "./Location.module.scss";
 // circular place illustration (Charlotte: CLT-PHOTO, the skyline; the Valley:
 // VAL-ATHENS, downtown Athens), shown whole and transparent, in the same
 // position on both pages so the two read as a pair.
-export default function LocationHero({ crumb, path, label, title, lead, action, art }) {
+export default function LocationHero({
+  crumb,
+  path,
+  label,
+  title,
+  lead,
+  action,
+  art,
+}) {
   return (
     <section className={styles.hero}>
       <div className={`wrap ${styles.heroIn} ${art ? styles.withArt : ""}`}>
@@ -26,7 +34,14 @@ export default function LocationHero({ crumb, path, label, title, lead, action, 
             </Button>
           </div>
         </div>
-        {art && <ArtSlot id={art} className={styles.heroArt} priority sizes="(max-width: 860px) 280px, 400px" />}
+        {art && (
+          <ArtSlot
+            id={art}
+            className={styles.heroArt}
+            priority
+            sizes="(max-width: 860px) 340px, 520px"
+          />
+        )}
       </div>
       <WaveField shape={locationBands} className={styles.bands} />
     </section>

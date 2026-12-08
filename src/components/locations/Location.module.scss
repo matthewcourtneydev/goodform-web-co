@@ -25,23 +25,23 @@
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(2rem, 1rem + 3vw, 4.5rem);
-  align-items: end;
+  align-items: center;
 
   @include below(860px) {
     grid-template-columns: 1fr;
   }
 }
 
-// The circular illustration sits whole above the trough of the bands.
 .heroArt {
-  width: min(100%, 400px);
+  width: min(100%, 520px);
   justify-self: center;
-  margin-bottom: clamp(-1.5rem, -2vw, -0.5rem);
+  align-self: center;
+  margin: 0;
 
   @include below(860px) {
-    width: min(70%, 280px);
-    justify-self: start;
-    margin: 0.5rem 0 0;
+    width: min(80%, 340px);
+    justify-self: center;
+    margin: 1rem 0 0;
   }
 }
 
