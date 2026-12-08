@@ -48,21 +48,48 @@ export const heroWaves = {
 // IMG_0533: cream hero above; a forest band thin on the left and broad on the
 // right; a sage band that does the opposite; light sage below.
 const L0 = 900;
+// Location pages: broad, smooth, independently shaped bands.
+// Forest widens toward the right while sage narrows.
+
 export const locationBands = {
   viewBox: `0 0 ${REF_WIDTH} 285`,
   aspect: REF_WIDTH / 285,
   layers: [
     {
       fill: "var(--forest)",
-      d: fillFrom(draw([[0, 1073], [272, 1004], [560, 962], [800, 958], [1088, 978], [1496, 1061], [1880, 1135], [2080, 1141], [2330, 1110], [2584, 1022], [2732, 935]], L0), 600),
+      d: `
+        M 0 109
+        C 180 62, 330 37, 510 37
+        C 760 37, 1090 154, 1315 154
+        C 1500 154, 1635 91, 1728 22
+        L 1728 600
+        L 0 600
+        Z
+      `,
     },
     {
       fill: "var(--sage)",
-      d: fillFrom(draw([[0, 1158], [272, 1078], [560, 1045], [760, 1040], [1088, 1082], [1496, 1177], [1904, 1258], [2176, 1286], [2448, 1276], [2732, 1205]], L0), 600),
+      d: `
+        M 0 163
+        C 180 110, 320 89, 480 89
+        C 720 89, 1090 244, 1370 244
+        C 1510 244, 1635 224, 1728 193
+        L 1728 600
+        L 0 600
+        Z
+      `,
     },
     {
       fill: "var(--sage-l)",
-      d: fillFrom(draw([[0, 1189], [272, 1124], [560, 1090], [720, 1089], [1088, 1138], [1496, 1237], [1904, 1321], [2060, 1332], [2312, 1318], [2584, 1262], [2732, 1222]], L0), 600),
+      d: `
+        M 0 183
+        C 180 139, 320 120, 455 120
+        C 690 120, 1080 273, 1305 273
+        C 1490 273, 1635 235, 1728 204
+        L 1728 600
+        L 0 600
+        Z
+      `,
     },
   ],
 };
