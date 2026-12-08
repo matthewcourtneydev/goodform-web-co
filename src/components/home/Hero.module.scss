@@ -1,0 +1,118 @@
+@use "styles/mixins" as *;
+
+.hero {
+  --ow: clamp(200px, 9vw + 140px, 300px);
+  background: var(--forest);
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+
+  h1 {
+    font-size: var(--d1);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-inline: auto;
+    max-width: 15ch;
+
+    span {
+      display: block;
+    }
+
+    @include above($bp-sm) {
+      max-width: none;
+
+      span {
+        white-space: nowrap;
+      }
+    }
+  }
+
+  @include below(599px) {
+    --ow: min(54vw, 210px);
+  }
+}
+
+.hz {
+  position: relative;
+  z-index: 2;
+  color: var(--on-dark);
+  padding-top: clamp(2.5rem, 1.4rem + 3vw, 4.5rem);
+
+  :global(.lab) {
+    color: var(--sage);
+  }
+}
+
+.l1 {
+  color: var(--cream);
+}
+
+.l2 {
+  color: var(--sage);
+}
+
+.lead {
+  font-size: var(--lead);
+  margin: clamp(1rem, 0.8rem + 0.7vw, 1.5rem) auto 0;
+  max-width: min(45rem, 100%);
+  text-wrap: pretty;
+
+  @include below(599px) {
+    font-size: 1rem;
+  }
+}
+
+.hs {
+  position: relative;
+  padding-top: clamp(1.25rem, 0.75rem + 1.5vw, 2.25rem);
+}
+
+// The drawing's frame is 1728 × 373 reference units; the otter there is
+// 295.5 units wide and its base sits 43.6 units above the frame's bottom.
+// Both are expressed through the otter width, so the relationship holds at
+// every size. Below the frame, the cream layer runs on under the buttons.
+.stripes {
+  display: block;
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--ow) * -0.1475);
+  width: 100%;
+  max-width: none;
+  height: max(calc(var(--ow) * 1.262), 18vw);
+  z-index: 0;
+  overflow: visible;
+
+  path {
+    will-change: transform;
+  }
+}
+
+.ot {
+  position: relative;
+  z-index: 1;
+  width: var(--ow);
+  margin: 0 auto;
+
+  img {
+    width: 100%;
+  }
+}
+
+.acts {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: clamp(0.9rem, 0.6rem + 0.8vw, 1.4rem) 0 clamp(2rem, 1.4rem + 1.8vw, 3.25rem);
+
+  @include below($bp-xs) {
+    padding-inline: var(--gut);
+
+    a {
+      flex: 1 1 100%;
+    }
+  }
+}

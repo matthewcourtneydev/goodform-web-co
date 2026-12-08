@@ -1,0 +1,45 @@
+// Goodform buttons and text links (approved detailed design).
+
+@use "styles/mixins" as *;
+
+%button {
+  @include button-base;
+}
+
+.primary {
+  @include button-primary;
+}
+
+.ghost {
+  @extend %button;
+  background: transparent;
+  color: var(--forest);
+  border-color: var(--forest);
+
+  &:hover {
+    background: var(--forest);
+    color: var(--cream);
+  }
+
+  :global(.on-dark) & {
+    color: var(--cream);
+    border-color: var(--cream);
+
+    &:hover {
+      background: var(--cream);
+      color: var(--forest);
+    }
+  }
+}
+
+.text {
+  font-weight: 700;
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}

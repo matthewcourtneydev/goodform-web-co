@@ -1,0 +1,239 @@
+@use "styles/mixins" as *;
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.hero {
+  padding:
+    clamp(2.5rem, 1.5rem + 3vw, 4.5rem)
+    0
+    clamp(3.5rem, 2rem + 4vw, 6rem);
+  overflow: hidden;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
+  gap: clamp(2rem, 1rem + 3vw, 4rem);
+  align-items: center;
+
+  @include below(900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.col {
+  position: relative;
+  aspect-ratio: 1.49;
+
+  @include below(900px) {
+    margin-top: 1rem;
+  }
+
+  @include below(600px) {
+    aspect-ratio: 1.43;
+  }
+}
+
+.blob {
+  width: 80%;
+  left: 14%;
+  top: -6%;
+}
+
+.c1 {
+  position: absolute;
+  z-index: 1;
+  width: 86%;
+  left: 0;
+  top: 15%;
+
+  @include below(600px) {
+    width: 88%;
+    top: 14%;
+  }
+}
+
+.c2 {
+  position: absolute;
+  z-index: 0;
+  width: 50%;
+  right: 0;
+  top: 0;
+
+  @include below(600px) {
+    width: 52%;
+  }
+}
+
+.c3 {
+  position: absolute;
+  width: 23%;
+  right: 2%;
+  bottom: 3%;
+  z-index: 2;
+
+  @include below(600px) {
+    width: 31%;
+    right: 0;
+    bottom: 2%;
+  }
+}
+
+/* ========================================
+   PROJECT EXAMPLES
+   ======================================== */
+
+.ex {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 1rem + 3vw, 4rem);
+  align-items: start;
+
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  figure > a {
+    display: block;
+    border-radius: 8px;
+  }
+
+  figcaption {
+    margin-top: 0.8rem;
+    color: var(--muted);
+    max-width: 34rem;
+  }
+
+  figcaption b {
+    display: block;
+    font: 700 1.3rem / 1.25 var(--disp);
+    color: var(--forest);
+  }
+
+  dl {
+    margin: 0.6rem 0 0;
+  }
+
+  dt {
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--forest);
+    margin-top: 0.6rem;
+  }
+
+  dd {
+    margin: 0.1rem 0 0;
+  }
+}
+
+/* Left column: heading and featured project */
+
+.exLeft {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  min-width: 0;
+}
+
+/* Right column: two supporting projects */
+
+.exRight {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 1rem + 2vw, 3rem);
+  min-width: 0;
+}
+
+/* Section introduction */
+
+.exIntro {
+  h2 {
+    font-size: var(--d2);
+    line-height: 1;
+    color: var(--forest);
+    max-width: 16ch;
+  }
+
+  p {
+    margin-top: 1rem;
+    color: var(--muted);
+    max-width: 38ch;
+  }
+}
+
+/* Featured project: Casa de Fades */
+
+.e1 {
+  img {
+    aspect-ratio: 1.86;
+    object-fit: contain;
+  }
+}
+
+/* Supporting projects */
+
+.e2,
+.e3 {
+  img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Case study links */
+
+.exLink {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-weight: 600;
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ========================================
+   MOBILE — PROJECT EXAMPLES
+   ======================================== */
+
+@include below(760px) {
+  .ex {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .exLeft {
+    gap: 2rem;
+  }
+
+  .exRight {
+    gap: 2.5rem;
+  }
+
+  .exIntro {
+    h2 {
+      max-width: none;
+    }
+
+    p {
+      max-width: none;
+    }
+  }
+
+  .ex {
+    figcaption {
+      max-width: none;
+    }
+  }
+}

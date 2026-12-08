@@ -1,0 +1,40 @@
+.soc {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+  flex-wrap: wrap;
+
+  a {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(247, 244, 235, 0.45);
+    border-radius: 50%;
+    color: var(--cream);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--cream);
+      color: var(--forest);
+      border-color: var(--cream);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--cream);
+      outline-offset: 3px;
+    }
+  }
+
+  svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+  }
+
+  svg.st {
+    fill: none;
+    stroke: currentColor;
+  }
+}

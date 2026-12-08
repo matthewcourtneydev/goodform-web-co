@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "register": "node --no-warnings scripts/register.mjs",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/support/register-alias.mjs --test \"tests/**/*.test.mjs\""
   },
   "dependencies": {
     "@marsidev/react-turnstile": "^1.6.3",

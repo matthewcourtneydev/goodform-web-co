@@ -1,0 +1,41 @@
+.prose {
+  max-width: 40rem;
+
+  p + p {
+    margin-top: 1rem;
+  }
+
+  h2 {
+    margin: 2.6rem 0 1rem;
+    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem);
+  }
+
+  h3 {
+    margin: 2rem 0 0.6rem;
+  }
+
+  ul {
+    margin: 1rem 0;
+  }
+
+  ul li {
+    position: relative;
+    padding: 0.25rem 0 0.25rem 1.3rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.95em;
+      width: 0.55rem;
+      height: 2px;
+      background: var(--orange);
+    }
+  }
+
+  a {
+    color: var(--forest);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+}

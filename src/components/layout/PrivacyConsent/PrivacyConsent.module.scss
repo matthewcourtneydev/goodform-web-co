@@ -1,0 +1,139 @@
+.banner {
+    position: fixed;
+    z-index: 1000;
+
+    right: var(--gut);
+    bottom: var(--gut);
+
+    box-sizing: border-box;
+    width: min(440px, calc(100% - 2 * var(--gut)));
+    max-width: calc(100% - 2 * var(--gut));
+    min-width: 0;
+
+    max-height: calc(100dvh - 2 * var(--gut));
+    overflow-y: auto;
+
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+
+    background: var(--cream);
+    color: var(--ink);
+
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+
+    box-shadow: 0 8px 32px rgb(0 46 35 / 14%);
+
+    h2 {
+      font: 700 1.65rem / 1.2 var(--disp);
+      color: var(--forest);
+      margin: 0 0 0.75rem;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+
+    button {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+
+      padding: 0.7rem 0.65rem;
+
+      font: 700 0.85rem / 1.4 var(--body);
+      white-space: normal;
+      overflow-wrap: anywhere;
+
+      background: var(--forest);
+      color: var(--cream);
+
+      border: 1px solid var(--forest);
+      border-radius: var(--r);
+
+      cursor: pointer;
+
+      &:hover {
+        background: var(--olive-d);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--forest);
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  .policy {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.3rem 0;
+
+    color: var(--forest);
+    font-size: 0.85rem;
+
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .current {
+    margin-top: 0.75rem !important;
+    font-weight: 600;
+  }
+
+  .error {
+    margin-top: 0.75rem !important;
+    color: var(--error);
+  }
+
+  .preferences {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 24px;
+
+    padding: 0.3rem 0;
+    background: transparent;
+    border: 0;
+
+    font: inherit;
+    color: inherit;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    cursor: pointer;
+  }
+
+  @media (max-width: 480px) {
+    .banner {
+      left: 1rem;
+      right: 1rem;
+      bottom: max(1rem, env(safe-area-inset-bottom));
+
+      width: auto;
+      max-width: calc(100% - 2rem);
+      max-height: calc(100dvh - 2rem);
+
+      padding: 1.25rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .actions {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }

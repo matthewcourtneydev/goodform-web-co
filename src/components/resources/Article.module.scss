@@ -1,0 +1,44 @@
+@use "styles/mixins" as *;
+
+// Pull quote inside article text.
+.pq {
+  margin: 2.4rem 0;
+  padding: 1.4rem 0 1.4rem 1.6rem;
+  border-left: 4px solid var(--orange);
+  font: 600 clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem) / 1.35 var(--disp);
+  color: var(--forest);
+}
+
+// Author line (otter icon, name and role).
+.by {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  b {
+    display: block;
+    color: var(--forest);
+    font-size: 0.95rem;
+  }
+
+  span span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+}
+
+.av {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--sage-l);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+
+  img {
+    width: 78%;
+  }
+}

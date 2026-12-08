@@ -1,0 +1,98 @@
+// Shared Sass helpers. Breakpoints match the approved detailed design.
+
+$bp-xs: 400px;
+$bp-sm: 600px;
+$bp-md: 760px;
+$bp-nav: 960px;
+$bp-lg: 900px;
+$bp-xl: 1100px;
+
+@mixin below($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+@mixin above($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+@mixin motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// Display type: Recoleta Bold in production.
+@mixin display($size: null, $line: null) {
+  font-family: var(--disp);
+  font-weight: 700;
+  @if $size {
+    font-size: $size;
+  }
+  @if $line {
+    line-height: $line;
+  }
+}
+
+// A hairline in the forest colour at a given strength.
+@function rule($pct) {
+  @return color-mix(in srgb, var(--forest) $pct, transparent);
+}
+
+// Full-bleed background behind an element inside the content width.
+@mixin bleed($color) {
+  background: $color;
+  box-shadow: 0 0 0 100vmax $color;
+  clip-path: inset(0 -100vmax);
+}
+
+// Two-column header used by many sections (heading left, intro right).
+@mixin split-header($left: 5fr, $right: 7fr) {
+  display: grid;
+  grid-template-columns: minmax(0, $left) minmax(0, $right);
+  gap: clamp(1rem, 1rem + 3vw, 4rem);
+  align-items: end;
+
+  @include below($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Shared button look (links use components/ui/Button; real <button>s use this).
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font: 700 0.9375rem/1 var(--body);
+  padding: 0.9rem 1.45rem;
+  border-radius: var(--r);
+  text-decoration: none;
+  border: 2px solid var(--act);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: var(--act);
+  color: #fff;
+
+  &:hover {
+    background: var(--act-h);
+    border-color: var(--act-h);
+  }
+}

@@ -1,74 +1,15 @@
 
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { z } from "zod";
+import { contactSchema } from "@/lib/contactSchema";
+import { budgetOptions, labelFor, serviceOptions } from "@/data/contactOptions";
+import { allowedTurnstileHostnames, isJsonContentType } from "@/lib/contactRequest";
 
 export const runtime = "nodejs";
 
-const contactSchema = z.object({
-  name: z.string().trim().min(2).max(100),
-  email: z.email().max(254),
-  business: z.string().trim().max(150).optional().default(""),
-  service: z.enum([
-    "website",
-    "redesign",
-    "branding",
-    "maintenance",
-    "other",
-  ]),
-  description: z.string().trim().min(10).max(5000),
-  budget: z
-    .enum([
-      "under-1000",
-      "1000-2500",
-      "2500-5000",
-      "5000-plus",
-      "unsure",
-      "",
-    ])
-    .optional()
-    .default(""),
-  timeline: z
-    .enum([
-      "asap",
-      "1-month",
-      "1-3-months",
-      "3-plus-months",
-      "flexible",
-      "",
-    ])
-    .optional()
-    .default(""),
-  source: z
-    .enum(["contact-page", "homepage"])
-    .optional()
-    .default("contact-page"),
-  website: z.string().max(500).optional().default(""),
-  turnstileToken: z.string().min(1).max(4096),
-});
-
-const serviceLabels = {
-  website: "Website Design & Development",
-  redesign: "Website Redesign",
-  branding: "Branding & Identity",
-  maintenance: "Website Maintenance",
-  other: "Something Else",
-};
-
-const budgetLabels = {
-  "under-1000": "Under $1,000",
-  "1000-2500": "$1,000 – $2,500",
-  "2500-5000": "$2,500 – $5,000",
-  "5000-plus": "$5,000+",
-  unsure: "Not Sure Yet",
-};
-
-const timelineLabels = {
-  asap: "As Soon As Possible",
-  "1-month": "Within 1 Month",
-  "1-3-months": "1–3 Months",
-  "3-plus-months": "3+ Months",
-  flexible: "Flexible / Just Exploring",
+const sourceLabels = {
+  homepage: "Homepage contact section",
+  "contact-page": "Contact page",
 };
 
 function escapeHtml(value) {
@@ -115,13 +56,7 @@ async function verifyTurnstile(token) {
 
     if (result.success !== true) return false;
 
-    const allowedHostnames = [
-      "goodformwebco.com",
-      "www.goodformwebco.com",
-      "localhost",
-    ];
-
-    return allowedHostnames.includes(result.hostname);
+    return allowedTurnstileHostnames().includes(result.hostname);
   } catch (error) {
     console.error("Turnstile verification error:", error);
     return false;
@@ -209,8 +144,8 @@ function buildConfirmationEmail(name) {
                     </p>
 
                     <p style="margin: 0 0 20px;">
-                      We'll take a look at the details you shared
-                      and get back to you as soon as we can.
+                      We'll take a look at the details you shared.
+                      We typically reply within two business days.
                     </p>
 
                     <p style="margin: 0 0 20px;">
@@ -323,14 +258,7 @@ function buildConfirmationEmail(name) {
 
 export async function POST(request) {
   try {
-    const contentType =
-      request.headers.get("content-type") || "";
-
-    if (
-      !contentType
-        .toLowerCase()
-        .includes("application/json")
-    ) {
+    if (!isJsonContentType(request.headers.get("content-type"))) {
       return NextResponse.json(
         { error: "Invalid content type." },
         { status: 415 }
@@ -423,10 +351,7 @@ export async function POST(request) {
 
     const resend = new Resend(apiKey);
 
-    const sourceLabel =
-      data.source === "homepage"
-        ? "Homepage Contact CTA"
-        : "Contact Page";
+    const sourceLabel = sourceLabels[data.source];
 
     // Send the project inquiry to Goodform.
     const { error: inquiryError } = await resend.emails.send({
@@ -440,9 +365,9 @@ export async function POST(request) {
         <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
         <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
         <p><strong>Business:</strong> ${escapeHtml(data.business || "Not provided")}</p>
-        <p><strong>Service:</strong> ${escapeHtml(serviceLabels[data.service])}</p>
-        <p><strong>Budget:</strong> ${escapeHtml(budgetLabels[data.budget] || "Not provided")}</p>
-        <p><strong>Timeline:</strong> ${escapeHtml(timelineLabels[data.timeline] || "Not provided")}</p>
+        <p><strong>Service:</strong> ${escapeHtml(labelFor(serviceOptions, data.service))}</p>
+        <p><strong>Budget:</strong> ${escapeHtml(labelFor(budgetOptions, data.budget) || "Not provided")}</p>
+        <p><strong>Location:</strong> ${escapeHtml(data.location || "Not provided")}</p>
         <h3>Project Description</h3>
         <p style="white-space: pre-wrap;">${escapeHtml(data.description)}</p>
       `,

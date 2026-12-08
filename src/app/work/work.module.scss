@@ -1,0 +1,192 @@
+@use "styles/mixins" as *;
+
+.hero {
+  padding: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) 0 0;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 1rem clamp(2rem, 1rem + 4vw, 6rem);
+  align-items: end;
+
+  :global(.ph-lead) {
+    margin: 0 0 0.45rem;
+    max-width: 36rem;
+  }
+
+  @include below(800px) {
+    grid-template-columns: 1fr;
+
+    :global(.ph-lead) {
+      margin: 0;
+    }
+  }
+}
+
+.lead {
+  padding: clamp(1.5rem, 0.5rem + 2.5vw, 3rem) 0 var(--sec);
+}
+
+.leadGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(2rem, 1rem + 3vw, 4rem);
+  align-items: center;
+
+  @include below(1000px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1.32;
+}
+
+.blob {
+  width: 84%;
+  left: 8%;
+  top: 6%;
+}
+
+.a {
+  position: absolute;
+  width: 80%;
+  left: 0;
+  top: 16%;
+  z-index: 2;
+}
+
+.b {
+  position: absolute;
+  width: 58%;
+  right: 0;
+  top: 0;
+  z-index: 1;
+}
+
+.c {
+  position: absolute;
+  width: 23%;
+  right: 3%;
+  bottom: 0;
+  z-index: 3;
+}
+
+.info {
+  h2 {
+    font-size: var(--d2);
+    line-height: 0.98;
+    margin-bottom: 1rem;
+
+    // Beside the screenshot the column is narrow: cap the size so a long project name fits it.
+    @include above(1000px) {
+      font-size: min(var(--d2), 4.4vw, 4.25rem);
+    }
+  }
+
+  > p:not(:global(.lab)) {
+    color: var(--muted);
+    margin-bottom: 1.6rem;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(2.5rem, 1.5rem + 3vw, 4rem) clamp(1.25rem, 1rem + 2vw, 3rem);
+
+  @include below(900px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include below(600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tile {
+  min-width: 0;
+
+  h2 {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem);
+    margin: 0.2rem 0 0.5rem;
+  }
+
+  h2 a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+  }
+
+  p {
+    color: var(--muted);
+    max-width: 38rem;
+  }
+}
+
+.facts {
+  margin-bottom: 0.3rem;
+}
+
+.img {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1.1rem;
+
+  img {
+    width: 100%;
+    aspect-ratio: 1.95;
+    object-fit: cover;
+
+    @include motion-ok {
+      transition: transform 0.4s;
+    }
+  }
+
+  &:hover img {
+    transform: scale(1.02);
+  }
+}
+
+.wide,
+.std {
+  grid-column: 1 / 8;
+}
+
+.tall {
+  grid-column: 8 / 13;
+  grid-row: span 2;
+
+  .img img {
+    aspect-ratio: 0.78;
+    object-position: center;
+  }
+}
+
+.wide2 {
+  grid-column: 1 / 13;
+
+  .img img {
+    aspect-ratio: 2.6;
+  }
+}
+
+@include below(900px) {
+  .wide,
+  .std,
+  .wide2,
+  .tall {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .tall .img img {
+    aspect-ratio: 1.4;
+  }
+}

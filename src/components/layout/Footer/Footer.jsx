@@ -1,93 +1,113 @@
-
-import Image from "next/image";
 import Link from "next/link";
-
+import Image from "next/image";
+import Button from "@/components/ui/Button/Button";
+import SocialLinks from "@/components/layout/SocialLinks/SocialLinks";
+import { services } from "@/data/services";
+import { branding } from "@/data/media";
+import { site } from "@/config/site";
 import styles from "./Footer.module.scss";
-import { navigation, legalNavigation } from "@/data/navigation";
-import SocialLinks from "@/components/common/SocialLinks/SocialLinks";
+import PrivacyPreferences from "@/components/layout/PrivacyConsent/PrivacyPreferences";
 
-const services = [
-  "Custom Websites",
-  "Website Redesigns",
-  "Website Maintenance",
-  "Branding & Identity",
-];
+export default function Footer({ showResources, legalLinks }) {
+  const explore = [
+    ["/", "Home"],
+    ["/services", "Services & Pricing"],
+    ["/work", "Our Work"],
+    ["/about", "About"],
+    ...(showResources ? [["/resources", "Resources"]] : []),
+    ["/contact", "Contact"],
+  ];
 
-export default function Footer() {
   return (
-    <footer className={styles.footer}>
-      <div className={styles.container}>
+    <footer className={`${styles.ft} on-dark`}>
+      <div className="wrap">
         <div className={styles.top}>
-          <div className={styles.brand}>
-            <Link
-              href="/"
-              className={styles.logo}
-              aria-label="Goodform Web Co. home"
-            >
-              <Image
-                src="/branding/stacked/stacked-dark.svg"
-                alt="Goodform Web Co."
-                width={260}
-                height={260}
-                className={styles.logoImage}
-              />
-            </Link>
-
-            <p className={styles.tagline}>
-              Thoughtful websites. Built with purpose.
+          <div>
+            <p className={styles.tag}>
+              Thoughtful websites.<span>Built with purpose.</span>
             </p>
-
-            <p className={styles.description}>
-              Independent web design and development for businesses that care
-              about what they do.
+            <p className={styles.bl}>
+              Independent web design and development for small businesses, based
+              in Charlotte, NC.
             </p>
-
-            <div className={styles.brandSocials}>
-              <SocialLinks variant="light" />
-            </div>
+            <SocialLinks />
           </div>
 
-          <div className={styles.column}>
+          <div>
             <h2>Explore</h2>
             <ul>
-              {navigation.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href}>{item.label}</Link>
+              {explore.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href}>{label}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className={styles.column}>
-            <h2>What We Do</h2>
+          <div>
+            <h2>Services</h2>
             <ul>
               {services.map((service) => (
-                <li key={service}>{service}</li>
+                <li key={service.href}>
+                  <Link href={service.href}>{service.title}</Link>
+                </li>
               ))}
+            </ul>
+            <h2 className={styles.h2b}>Where we work</h2>
+            <ul>
+              <li>
+                <Link href="/charlotte-nc">Charlotte, NC</Link>
+              </li>
+              <li>
+                <Link href="/the-valley">
+                  The Valley (Athens, Sayre &amp; Waverly)
+                </Link>
+              </li>
             </ul>
           </div>
 
-          <div className={styles.column}>
+          <div className={styles.gt}>
             <h2>Get in Touch</h2>
-            <p>Have a project in mind?</p>
-            <Link href="/contact" className={styles.contactButton}>
+            <p>Have a project in mind? {site.replyTime}</p>
+            <Button
+              href="/contact"
+              cta="start_conversation"
+              ctaLocation="footer"
+            >
               Start a Conversation
-            </Link>
+            </Button>
+            <p className={styles.mail}>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </p>
           </div>
         </div>
 
-        <div className={styles.bottom}>
+        <div className={styles.mark}>
+          <Link href="/" aria-label="Goodform Web Co. home">
+            <Image
+              src={branding.wordmarkCream.src}
+              width={branding.wordmarkCream.width}
+              height={branding.wordmarkCream.height}
+              alt="Goodform Web Co."
+              unoptimized
+            />
+          </Link>
+        </div>
+
+        <div className={styles.legal}>
           <p>
             © {new Date().getFullYear()} Goodform Web Co. All rights reserved.
           </p>
 
-          <div className={styles.legal}>
-            {legalNavigation.map((item) => (
-              <Link key={item.href} href={item.href}>
-                {item.label}
+          <span>
+            {legalLinks.map(([href, label]) => (
+              <Link key={href} href={href}>
+                {label}
               </Link>
             ))}
-          </div>
+
+            <PrivacyPreferences />
+          </span>
         </div>
       </div>
     </footer>

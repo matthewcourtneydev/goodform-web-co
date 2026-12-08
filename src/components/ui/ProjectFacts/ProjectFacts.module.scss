@@ -1,0 +1,24 @@
+.fx {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0;
+  font: 600 0.875rem/1.4 var(--body);
+  color: var(--forest);
+  margin-bottom: 1rem;
+
+  li + li::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 0.9em;
+    background: currentColor;
+    opacity: 0.45;
+    margin: 0 0.7rem;
+    vertical-align: -0.1em;
+  }
+}
+
+.st {
+  color: var(--muted);
+  font-weight: 600;
+}
