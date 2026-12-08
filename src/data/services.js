@@ -1,154 +1,115 @@
+import { illustrations } from "./media";
 
-export const websitePackages = [
+// The four services (owner decision D-2/D-3), in navigation order.
+export const services = [
   {
-    id: "landing",
-    name: "Landing Page",
-    price: 595,
-    description: "A focused, single-page website that gets to the point.",
-    bestFor: [
-      "New or small businesses",
-      "Events, launches, or promotions",
-      "A simple, professional online presence",
-    ],
-    features: [
-      "Single scrolling page (up to 5 sections)",
-      "Custom design & development",
-      "Mobile responsive",
-      "Basic on-page SEO setup",
-      "Contact form, maps, and social links",
-    ],
+    slug: "website-design",
+    href: "/services/website-design",
+    title: "Website Design",
+    summary: "Custom websites for new and growing businesses.",
+    shelf: {
+      image: illustrations.servicesHero,
+      alt: "The Goodform otter building a website at a workbench",
+    },
   },
   {
-    id: "business",
-    name: "Business Website",
-    price: 1295,
-    description:
-      "A complete, professional website built around your business.",
-    bestFor: [
-      "Established local businesses",
-      "Businesses with multiple services",
-      "Teams ready for a stronger online presence",
-    ],
-    features: [
-      "Up to 5 website pages",
-      "Custom responsive design",
-      "Contact forms and standard integrations",
-      "Basic on-page SEO setup",
-      "Launch support",
-    ],
-    featured: true,
+    slug: "custom-development",
+    href: "/services/custom-development",
+    title: "Custom Development",
+    summary: "Booking, schedules, directories and tools built around how you work.",
+    shelf: {
+      image: illustrations.whatDevelopment,
+      alt: "The Goodform otter working on code at a laptop",
+    },
   },
   {
-    id: "informational",
-    name: "Informational Website",
-    price: 2195,
+    slug: "website-redesign",
+    href: "/services/website-redesign",
+    title: "Website Redesign",
+    summary: "A fresh website that reflects your business today.",
+    shelf: {
+      image: illustrations.whatBranding,
+      alt: "The Goodform otter painting at an easel",
+    },
+  },
+  {
+    slug: "hosting-and-support",
+    href: "/services/hosting-and-support",
+    title: "Hosting & Support",
+    summary: "Hosting at cost, and help when you need it. No subscription.",
+    shelf: {
+      image: illustrations.whatSupport,
+      alt: "The Goodform otter on a support call with a laptop",
+    },
+  },
+];
+
+// Public price ranges (owner decision D-1, 2026-12-03). Ranges are a guide,
+// not packages, minimums or maximums. Add-on prices stay internal.
+export const priceRanges = [
+  {
+    id: "simple",
+    title: "Simple website",
     description:
-      "A larger website designed to organize and showcase more content.",
-    bestFor: [
-      "Businesses with extensive services",
-      "Organizations with detailed content",
-      "Growing businesses needing more pages",
-    ],
-    features: [
-      "Up to 10 website pages",
-      "Up to 5 unique page layouts",
-      "Reusable content templates",
-      "Custom responsive design",
-      "Basic on-page SEO setup",
-    ],
+      "A focused site of one page or a few sections: who you are, what you offer and how to reach you.",
+    suits: "A new business, a single service or an event. One page or a few sections.",
+    range: "$500–$750",
+  },
+  {
+    id: "small-business",
+    title: "Small-business website",
+    description:
+      "A complete website of several pages, built around your services, your work and how customers contact or book you.",
+    suits: "Most established small businesses: services, work, about, contact and booking.",
+    range: "$750–$1,500",
+  },
+  {
+    id: "expanded",
+    title: "Expanded business website",
+    description: "More pages and content, reusable page templates and room to grow.",
+    suits: "Businesses with more to say: more pages, reusable templates, room to grow.",
+    range: "$1,500–$2,500",
   },
   {
     id: "custom",
-    name: "Custom Website",
-    price: null,
+    title: "Custom solutions",
     description:
-      "A tailored solution for businesses that need something beyond a standard website.",
-    bestFor: [
-      "Custom business applications",
-      "Advanced integrations or functionality",
-      "Unique workflows and customer experiences",
-    ],
-    features: [
-      "Custom project scope",
-      "Advanced integrations",
-      "Database-backed functionality when needed",
-      "Custom admin tools and dashboards",
-      "Project-specific development and support",
-    ],
-  },
-  {
-    id: "wedding",
-    name: "Wedding Website & Planning Hub",
-    price: null,
-    description:
-      "A personalized wedding website with a private planning dashboard to keep your guests, events, and wedding details organized in one place.",
-    bestFor: [
-      "Couples planning their wedding",
-      "Managing guest lists and RSVPs",
-      "Organizing vendors, schedules, and important dates",
-    ],
-    features: [
-      "Personalized, mobile-friendly wedding website",
-      "Guest list and RSVP management",
-      "Private wedding planning dashboard",
-      "Event schedules and important dates",
-      "Vendor contacts and planning details",
-      "Registry and wish-list integration",
-      "Downloadable PDF reports for vendors",
-    ],
+      "Booking, schedules, directories, storefronts and tools built around how your business works.",
+    suits: "Booking, schedules, directories, storefronts, member areas and custom tools.",
+    range: "Individually quoted",
+    quoted: true,
   },
 ];
 
-export const serviceAddOns = [
+// Summary line used on service pages.
+export const typicalWebsiteRange = "$500–$2,500";
+
+// The four-step process (confirmed). `detail` is the homepage wording;
+// `short` is used on service pages.
+export const processSteps = [
   {
-    id: "booking",
-    name: "Booking Widget",
-    shortName: "Booking Widget",
-    price: 75,
-    icon: "calendar",
-    description: "Integrate a third-party booking system.",
+    title: "We Talk",
+    detail:
+      "A relaxed conversation about your business, your customers and what your website needs to do. Then you get a clear, fixed-price proposal.",
+    short:
+      "We learn about your business and what the website needs to do, then send a fixed-price proposal.",
   },
   {
-    id: "gallery",
-    name: "Advanced Gallery",
-    shortName: "Gallery",
-    price: 150,
-    icon: "image",
-    description: "Showcase your work with an enhanced gallery.",
+    title: "Plan & Design",
+    detail:
+      "We plan the pages and content together, then design your website and refine it with your feedback.",
+    short: "We plan the pages and content, then design and refine the site with you.",
   },
   {
-    id: "newsletter",
-    name: "Newsletter Integration",
-    shortName: "Newsletter",
-    price: 95,
-    icon: "mail",
-    description: "Connect a newsletter subscription service.",
+    title: "Build & Refine",
+    detail:
+      "We build it to be fast and responsive, with technical SEO set up as standard, and review it with you before launch.",
+    short: "We build it, set up technical SEO and review everything with you.",
   },
   {
-    id: "forms",
-    name: "Advanced Form",
-    shortName: "Advanced Form",
-    price: 150,
-    icon: "file",
-    description: "Custom forms with additional functionality.",
-  },
-  {
-    id: "animations",
-    name: "Enhanced Animations",
-    shortName: "Animations",
-    price: 250,
-    icon: "sparkles",
-    description: "Add thoughtful motion and interactions.",
-  },
-  {
-    id: "cms",
-    name: "CMS Integration",
-    shortName: "CMS",
-    price: 450,
-    icon: "database",
-    description: "Manage website content more easily.",
+    title: "Launch",
+    detail:
+      "We take your website live and hand over what’s yours. If you need help later, we’re here.",
+    short: "We take it live and hand over what’s yours.",
   },
 ];
-
-export const formatPackagePrice = (price) =>
-  price === null ? "Quote" : `$${price.toLocaleString()}`;

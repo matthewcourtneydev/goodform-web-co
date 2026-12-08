@@ -1,0 +1,79 @@
+@use "styles/mixins" as *;
+
+.fnd {
+  background: var(--cream);
+  padding: var(--sec) 0 clamp(2rem, 1rem + 2.5vw, 3.5rem);
+  position: relative;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+
+  @include below(900px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.tx {
+  h2 {
+    font-size: var(--d2);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+  }
+
+  > p:not(:global(.lab)):not(.who) {
+    color: var(--muted);
+    font-size: var(--lead);
+    margin-top: 1.3rem;
+    max-width: 36rem;
+  }
+
+  blockquote {
+    margin: 1.8rem 0 0;
+    padding-left: 1.2rem;
+    border-left: 3px solid var(--orange);
+    font: 500 clamp(1.1rem, 1rem + 0.35vw, 1.3rem) / 1.45 var(--disp);
+    color: var(--forest);
+    max-width: 36rem;
+  }
+}
+
+.who {
+  font: 600 0.9rem var(--body);
+  margin-top: 0.7rem;
+  padding-left: 1.45rem;
+  color: var(--forest);
+}
+
+.more {
+  display: inline-block;
+  margin-top: 1.6rem;
+}
+
+.ill {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+
+  img {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  @include below(900px) {
+    order: -1;
+    justify-content: flex-start;
+
+    img {
+      max-width: min(62%, 280px);
+    }
+  }
+
+  @include below($bp-sm) {
+    justify-content: center;
+  }
+}

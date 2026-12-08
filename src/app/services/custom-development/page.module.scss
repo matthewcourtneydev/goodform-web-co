@@ -1,0 +1,75 @@
+@use "styles/mixins" as *;
+
+.hero {
+  background: var(--forest);
+  color: var(--on-dark);
+  padding: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) 0 clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  h1 {
+    color: var(--cream);
+  }
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 1rem + 3vw, 5rem);
+  align-items: center;
+
+  @include below(900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.real {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 1rem + 3vw, 4.5rem);
+  align-items: center;
+
+  h2 {
+    margin-bottom: 0.4rem;
+  }
+
+  @include below(900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.realImg {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.realLink {
+  display: inline-block;
+  margin-top: 1.6rem;
+}
+
+.con {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+
+  h3 {
+    margin: 0.7rem 0 0.45rem;
+    font-size: 1.2rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+
+  @include below(1100px) {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 2.5rem;
+  }
+
+  @include below(600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cimg {
+  margin-bottom: 1rem;
+}

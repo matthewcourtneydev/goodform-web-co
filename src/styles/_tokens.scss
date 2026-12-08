@@ -1,0 +1,43 @@
+// Design tokens from the approved detailed design (forest palette).
+
+:root {
+  /* Palette */
+  --forest: #002e23;
+  --cream: #fbf6ec;
+  --paper: #fffcf6;
+  --sand: #f4ecdc;
+  --sage: #a4b69d;
+  --sage-l: #dde5d6;
+  --olive: #303d32;
+  --olive-d: #3e5a4c;
+  --taupe: #ddd4c5;
+  --orange: #d76939;
+  --act: #b55830;
+  --act-h: #984a28;
+  --ink: #303d32;
+  --muted: #545c4c;
+  --on-dark: #dde4d8;
+  --brown: #817164;
+  --lab: #7c6c60;
+  --line: #8a8174;
+  --dk-line: #2c5246;
+  --rv1: #d4ddcf;
+  --rv2: #bccab5;
+  --error: #a23b2a;
+
+  /* Type: Recoleta Bold (display) and Manrope (body), loaded with next/font */
+  --disp: var(--font-display), "Recoleta", Georgia, serif;
+  --body: var(--font-body), system-ui, sans-serif;
+
+  --d1: clamp(2.5rem, 1.2rem + 4.4vw, 5.25rem);
+  --d2: clamp(2.25rem, 1.1rem + 4vw, 4.75rem);
+  --h2: clamp(2rem, 1.35rem + 2.1vw, 3.4rem);
+  --h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --lead: clamp(1.05rem, 1rem + 0.2vw, 1.15rem);
+
+  /* Layout */
+  --gut: clamp(1.25rem, 4vw, 3rem);
+  --wrap: min(100% - 2 * var(--gut), 1280px);
+  --sec: clamp(3.75rem, 2.5rem + 4vw, 6.25rem);
+  --r: 6px;
+}

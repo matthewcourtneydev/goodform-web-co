@@ -1,4 +1,9 @@
-@use "./themes";
+@use "./tokens";
+@use "./mixins" as *;
+
+/* =========================================
+   BASE
+   ========================================= */
 
 *,
 *::before,
@@ -7,70 +12,229 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 100px;
+
+  @include below($bp-nav) {
+    scroll-padding-top: 88px;
+  }
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background: var(--color-background);
-  color: var(--color-text);
-  font-family: Arial, Helvetica, sans-serif;
-  display: flex;
-  flex-direction: column;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 1rem/1.65 var(--body);
+  font-feature-settings: "kern";
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
 
-/* =========================================
-   GOODFORM TYPOGRAPHY
-   ========================================= */
-
-   :root {
-    --font-heading: var(--font-display), Georgia, serif;
-    --font-text: var(--font-body), Arial, sans-serif;
-  }
-  
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  
-  body {
-    font-family: var(--font-text);
-    font-weight: 400;
-    line-height: 1.6;
-  }
-  
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-heading);
-    font-weight: 400;
-    line-height: 1.15;
-  }
-  
-  button,
-  input,
-  select,
-  textarea {
-    font: inherit;
-  }
-  
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
+img {
+  display: block;
+  height: auto;
 }
 
 a {
   color: inherit;
 }
 
-#main-content {
-    flex: 1;
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--disp);
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  margin: 0;
+  color: var(--forest);
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--h2);
+  line-height: 1.06;
+}
+
+h3 {
+  font-size: var(--h3);
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 3px solid var(--act);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   LAYOUT PRIMITIVES (used across pages)
+   ========================================= */
+
+.wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.sec {
+  padding: var(--sec) 0;
+}
+
+.sec-t {
+  padding-top: var(--sec);
+}
+
+.sec-b {
+  padding-bottom: var(--sec);
+}
+
+.bg-paper {
+  background: var(--paper);
+}
+
+.bg-sand {
+  background: var(--sand);
+  --bgc: var(--sand);
+}
+
+.bg-sage-l {
+  background: var(--sage-l);
+}
+
+.bg-sage {
+  background: var(--sage);
+}
+
+.bg-forest {
+  background: var(--forest);
+  color: var(--on-dark);
+
+  h2,
+  h3 {
+    color: var(--cream);
   }
+}
+
+.on-dark :focus-visible,
+.bg-forest :focus-visible {
+  outline-color: var(--cream);
+}
+
+/* =========================================
+   TYPE UTILITIES
+   ========================================= */
+
+// Small label above a heading or group.
+.lab {
+  font: 600 0.8125rem/1.3 var(--body);
+  color: var(--lab);
+  margin: 0 0 1rem;
+}
+
+.lead {
+  font-size: var(--lead);
+}
+
+// Page-level h1 and its intro.
+.ph1 {
+  font-size: var(--d1);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.ph-lead {
+  font-size: var(--lead);
+  color: var(--muted);
+  margin-top: 1.3rem;
+  max-width: 38rem;
+  text-wrap: pretty;
+}
+
+.on-dark .ph-lead,
+.bg-forest .ph-lead {
+  color: var(--on-dark);
+}
+
+.body-p {
+  margin-top: 1rem;
+  max-width: 36rem;
+}
+
+// Row of actions (button plus text link).
+.cacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.6rem;
+  align-items: center;
+  margin-top: 1.6rem;
+}
+
+// Price line under service heroes.
+.pline {
+  margin-top: 1.4rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+
+  b {
+    color: var(--forest);
+  }
+}
+
+.on-dark .pline {
+  color: var(--on-dark);
+
+  b {
+    color: var(--cream);
+  }
+}
+
+/* Skip link */
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--forest);
+  color: #fff;
+  padding: 0.7rem 1rem;
+  z-index: 110;
+  border-radius: var(--r);
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+main:focus {
+  outline: none;
+}

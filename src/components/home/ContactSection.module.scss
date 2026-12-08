@@ -1,0 +1,127 @@
+@use "styles/mixins" as *;
+
+.ct {
+  // The curve's frame is 1728 × 202 reference units (11.7% of the width).
+  --s2h: max(11.7vw, 84px);
+  --cp: clamp(3rem, 2rem + 3vw, 5rem);
+
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+
+  position: relative;
+  z-index: 2;
+
+  min-width: 0;
+  overflow-x: clip;
+
+  @include below(900px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.s2 {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: -1px;
+
+  width: 100%;
+  height: var(--s2h);
+
+  z-index: 1;
+  pointer-events: none;
+
+  path {
+    will-change: transform;
+  }
+
+  @include below(900px) {
+    // One column: only the crest over the forest is shown.
+    width: 200%;
+  }
+}
+
+.l {
+  background: var(--forest);
+  color: var(--on-dark);
+
+  min-width: 0;
+
+  padding:
+    calc(var(--cp) + var(--s2h))
+    clamp(2rem, 1rem + 3vw, 4rem)
+    var(--cp)
+    max(var(--gut), calc(120% - 640px));
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+
+  h2 {
+    color: var(--cream);
+  }
+
+  :global(.lab) {
+    color: var(--sage);
+  }
+
+  p:not(:global(.lab)) {
+    margin-top: 1.1rem;
+    font-size: var(--lead);
+    max-width: 26rem;
+  }
+
+  @include below(900px) {
+    padding:
+      calc(var(--cp) + var(--s2h) * 0.6)
+      var(--gut)
+      2.5rem;
+
+    flex-direction: row;
+    gap: 1.5rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+
+    > .copy {
+      flex: 1 1 20rem;
+      min-width: 0;
+    }
+  }
+}
+
+// send-us-your-idea.png (HOME-CT), bottom-aligned,
+// so the column has weight against the form.
+.art {
+  width: min(100%, 440px);
+  margin-top: auto;
+
+  @include below(900px) {
+    width: min(100%, 200px);
+    margin: 0;
+  }
+
+  @include below($bp-sm) {
+    margin-inline: auto;
+  }
+}
+
+.r {
+  background: var(--sage-l);
+
+  min-width: 0;
+
+  padding:
+    calc(var(--cp) + var(--s2h))
+    max(var(--gut), calc(85.714% - 640px))
+    var(--cp)
+    clamp(2rem, 1rem + 3vw, 4rem);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  @include below(900px) {
+    padding: 2.5rem var(--gut) var(--cp);
+  }
+}

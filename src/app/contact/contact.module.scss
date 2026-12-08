@@ -1,0 +1,108 @@
+@use "styles/mixins" as *;
+
+.ctp {
+  // Cream on the left, Goodform forest on the right (owner, 2026-12-04).
+  background: linear-gradient(90deg, var(--cream) 0 50%, var(--forest) 50% 100%);
+
+  @include below(900px) {
+    background: var(--cream);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+
+  @include below(900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.l {
+  padding: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) clamp(2rem, 1rem + 3vw, 4rem) clamp(3rem, 2rem + 3vw, 5rem) 0;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+
+  @include below(900px) {
+    padding-right: 0;
+  }
+}
+
+.r {
+  background: var(--forest);
+  padding: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) 0 clamp(3rem, 2rem + 3vw, 5rem) clamp(2rem, 1rem + 3vw, 4rem);
+
+  > form {
+    max-width: none;
+  }
+
+  @include below(900px) {
+    margin: 0 calc(-1 * var(--gut));
+    padding: 2.5rem var(--gut) 3.5rem;
+  }
+}
+
+.h2 {
+  font-size: 1.25rem;
+  margin: 2.4rem 0 1rem;
+}
+
+.next {
+  counter-reset: n;
+  margin-bottom: 1.6rem;
+
+  li {
+    counter-increment: n;
+    position: relative;
+    padding: 0 0 1.1rem 2.6rem;
+  }
+
+  li::before {
+    content: counter(n);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--cream);
+    display: grid;
+    place-items: center;
+    font: 700 0.85rem var(--body);
+  }
+
+  b {
+    display: block;
+    color: var(--forest);
+  }
+
+  span {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+}
+
+.meta {
+  margin-top: auto;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--taupe);
+  display: grid;
+  gap: 1rem;
+
+  b {
+    display: block;
+    font: 700 0.875rem var(--body);
+    color: var(--forest);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,37 @@
+@use "styles/mixins" as *;
+
+.incl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(1.5rem, 1rem + 2vw, 3rem);
+
+  li {
+    position: relative;
+    padding: 0.85rem 0 0.85rem 2rem;
+    border-top: 1px solid rule(22%);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.15rem;
+      width: 1.05rem;
+      height: 0.6rem;
+      border-left: 2.5px solid var(--tick, var(--orange));
+      border-bottom: 2.5px solid var(--tick, var(--orange));
+      transform: rotate(-45deg);
+    }
+  }
+
+  :global(.bg-forest) & li {
+    border-color: var(--dk-line);
+  }
+
+  @include below(640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.one {
+  grid-template-columns: 1fr;
+}

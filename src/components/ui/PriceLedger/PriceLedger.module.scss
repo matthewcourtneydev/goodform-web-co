@@ -1,0 +1,66 @@
+@use "styles/mixins" as *;
+
+.ledger {
+  margin: 0;
+  border-top: 2px solid var(--forest);
+
+  dd {
+    margin: 0;
+    @include display(clamp(1.9rem, 1.2rem + 2.2vw, 3.1rem), 1);
+    letter-spacing: -0.035em;
+    color: var(--forest);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  dd.q {
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+    letter-spacing: -0.01em;
+    color: var(--olive-d);
+  }
+}
+
+.lr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 2rem;
+  align-items: baseline;
+  padding: 1.35rem 0 1.4rem;
+  border-bottom: 1px solid rule(28%);
+
+  @include below(560px) {
+    grid-template-columns: 1fr;
+
+    dd {
+      text-align: left;
+      margin-top: 0.35rem;
+    }
+  }
+}
+
+.lt {
+  display: block;
+  @include display(clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem), 1.2);
+  color: var(--forest);
+}
+
+.ld {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.3rem;
+  max-width: 30rem;
+}
+
+// Inside an article.
+.compact {
+  margin: 1.6rem 0;
+
+  .ld {
+    font-size: 0.92rem;
+  }
+
+  dd {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+  }
+}

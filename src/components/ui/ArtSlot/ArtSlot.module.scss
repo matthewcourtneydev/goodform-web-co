@@ -1,0 +1,65 @@
+.slot {
+  position: relative;
+  margin: 0;
+  aspect-ratio: var(--ratio, var(--art-ratio));
+  width: 100%;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Previews only: where new artwork will go.
+.empty {
+  border-radius: 10px;
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, currentColor 9%, transparent) 0 2px,
+    transparent 2px 13px
+  );
+  outline: 2px dashed color-mix(in srgb, #b55830 80%, transparent);
+  outline-offset: -2px;
+}
+
+.tag {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.4rem;
+  align-items: baseline;
+  font: 600 0.6875rem/1.35 var(--body);
+  color: #6a3a14;
+  pointer-events: none;
+
+  b {
+    background: #ffe2c4;
+    border: 1px dashed #b55830;
+    border-radius: 3px;
+    padding: 0.15rem 0.35rem;
+  }
+
+  span {
+    flex-basis: 100%;
+    font-weight: 500;
+    color: inherit;
+    background: color-mix(in srgb, #fff 82%, transparent);
+    border-radius: 3px;
+    padding: 0.2rem 0.35rem;
+    max-width: 26rem;
+  }
+
+  .slot:not(.empty) & {
+    left: auto;
+    right: 0.4rem;
+    bottom: auto;
+    top: 0.4rem;
+    width: auto;
+    justify-content: flex-end;
+  }
+}

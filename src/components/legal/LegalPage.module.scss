@@ -1,0 +1,81 @@
+@use "styles/mixins" as *;
+
+.lg {
+  padding: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) 0 var(--sec);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+  gap: 1.5rem clamp(1.5rem, 1rem + 3vw, 4rem);
+
+  @include below(860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hd {
+  grid-column: 1 / -1;
+
+  h1 {
+    font-size: var(--d2);
+  }
+}
+
+.warn {
+  margin-top: 1.4rem;
+  padding: 1rem 1.2rem;
+  border: 1.5px dashed var(--act);
+  background: #fff4ea;
+  border-radius: var(--r);
+  max-width: 46rem;
+  font-size: 0.95rem;
+}
+
+.up {
+  margin-top: 0.9rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.toc {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  font-size: 0.92rem;
+
+  ol {
+    border-left: 2px solid var(--sage);
+    padding-left: 1rem;
+  }
+
+  li {
+    margin: 0.5rem 0;
+  }
+
+  a {
+    color: var(--forest);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @include below(860px) {
+    position: static;
+    border: 1px solid var(--taupe);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+}
+
+.lede {
+  font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+  line-height: 1.55;
+  color: var(--forest);
+}
+
+.contact {
+  margin-top: 2rem !important;
+}

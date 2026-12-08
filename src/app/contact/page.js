@@ -1,76 +1,62 @@
+import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
+import ContactForm from "@/components/forms/ContactForm";
+import { site } from "@/config/site";
+import { isLegalPublished } from "@/content/legal";
+import { pageMetadata } from "@/lib/metadata";
+import styles from "./contact.module.scss";
 
-import Contact from "@/views/Contact/Contact";
-
-const ogImage = "/images/og/goodform-og.png";
-
-export const metadata = {
-  /* =========================================
-     GENERAL SEO
-     ========================================= */
-
-  title: "Contact Us | Start Your Project",
-
+export const metadata = pageMetadata({
+  title: "Contact",
   description:
-    "Ready to build a better website? Contact Goodform Web Co., a Charlotte, NC web design and development studio. Tell us about your project and let's create something great together.",
-
-  alternates: {
-    canonical: "/contact",
-  },
-
-  /* =========================================
-     OPEN GRAPH
-     ========================================= */
-
-  openGraph: {
-    title: "Contact Us | Start Your Project | Goodform Web Co.",
-
-    description:
-      "Have a website project in mind? Get in touch with Goodform Web Co. to discuss custom web design, development, and digital solutions for your business.",
-
-    url: "/contact",
-
-    type: "website",
-
-    siteName: "Goodform Web Co.",
-
-    locale: "en_US",
-
-    images: [
-      {
-        url: ogImage,
-        width: 1200,
-        height: 630,
-        alt: "Goodform Web Co. — Custom Web Design & Development",
-        type: "image/png",
-      },
-    ],
-  },
-
-  /* =========================================
-     TWITTER / X
-     ========================================= */
-
-  twitter: {
-    card: "summary_large_image",
-
-    title: "Contact Us | Start Your Project | Goodform Web Co.",
-
-    description:
-      "Let's build something good. Contact Goodform Web Co. to discuss your website project and discover how we can help your business grow.",
-
-    images: [ogImage],
-  },
-
-  /* =========================================
-     SEARCH ENGINE INDEXING
-     ========================================= */
-
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+    "Start a project with Goodform Web Co. Tell us about your business and what you’d like your website to do. We typically reply within two business days.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
-  return <Contact />;
+  return (
+    <section className={styles.ctp}>
+      <div className={`wrap ${styles.grid}`}>
+        {/* No illustration (owner, 2026-12-05): the form is the focus. The left
+            column runs the full height of the form, with the contact details
+            at its foot, level with the end of the form. */}
+        <div className={styles.l}>
+          <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
+          <h1 className="ph1">Start a Project</h1>
+          <p className="ph-lead">
+            Tell us a little about your business and what you’d like your website to do. We typically reply within two
+            business days.
+          </p>
+          <h2 className={styles.h2}>What happens next</h2>
+          <ol className={styles.next}>
+            <li>
+              <b>We reply</b>
+              <span>Usually within two business days, by email.</span>
+            </li>
+            <li>
+              <b>We talk</b>
+              <span>A relaxed conversation about your business and goals. Free, with no obligation.</span>
+            </li>
+            <li>
+              <b>You get a proposal</b>
+              <span>A clear, fixed price for your scope before any work starts.</span>
+            </li>
+          </ol>
+          <div className={styles.meta}>
+            <p>
+              <b>Email</b>
+              <a href={`mailto:${site.email}`} data-cta-location="contact_page">{site.email}</a>
+            </p>
+            <p>
+              <b>Where we work</b>
+              From Charlotte to Pittsburgh, throughout the Valley and wherever you are. Based in Charlotte, NC, with
+              in-person meetings by appointment in Charlotte, and in the Valley (Athens, Sayre &amp; Waverly) when visiting.
+            </p>
+          </div>
+        </div>
+        <div className={styles.r}>
+          <ContactForm full source="contact-page" privacyHref={isLegalPublished("privacy") ? "/privacy" : null} />
+        </div>
+      </div>
+    </section>
+  );
 }

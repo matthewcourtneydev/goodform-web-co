@@ -1,42 +1,36 @@
+import { siteUrl } from "@/config/site";
+import { projects, projectHref } from "@/data/projects";
+import { services } from "@/data/services";
+import { publishedArticles } from "@/content/resources";
+import { isLegalPublished, legalPages } from "@/content/legal";
 
-import { projects } from "@/data/projects";
-
-const siteUrl = "https://www.goodformwebco.com";
-
+// Published pages only: drafts, planned articles and unreviewed legal pages
+// are left out until they are published.
 export default function sitemap() {
-  const staticPages = [
-    {
-      url: siteUrl,
-      changeFrequency: "monthly",
-      priority: 1.0,
-    },
-    {
-      url: `${siteUrl}/services`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/work`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/about`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/contact`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+  const url = (path) => `${siteUrl}${path === "/" ? "" : path}`;
+  const pages = [
+    "/",
+    "/services",
+    ...services.map((service) => service.href),
+    "/work",
+    ...projects.map(projectHref),
+    "/about",
+    "/contact",
+    "/charlotte-nc",
+    "/the-valley",
+  ].map((path) => ({ url: url(path) }));
 
-  const projectPages = projects.map((project) => ({
-    url: `${siteUrl}/work/${project.slug}`,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  const articles = publishedArticles();
+  if (articles.length) {
+    pages.push({ url: url("/resources") });
+    articles.forEach((article) =>
+      pages.push({ url: url(`/resources/${article.slug}`), lastModified: article.updated || article.published })
+    );
+  }
 
-  return [...staticPages, ...projectPages];
+  Object.keys(legalPages)
+    .filter(isLegalPublished)
+    .forEach((key) => pages.push({ url: url(`/${legalPages[key].slug}`) }));
+
+  return pages;
 }
