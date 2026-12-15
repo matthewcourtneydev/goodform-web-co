@@ -22,10 +22,19 @@ export const projects = [
     // Featured Work (homepage): the need, the answer and its practical value. No results or metrics.
     feature: {
       need: "After an ownership transition, the practice needed a website that reflects who it is now, where new patients can understand the care on offer and book without hunting for the link.",
-      built: "Separate Services and Conditions pages, real photography of the practice, and a dedicated Booking page with booking links throughout.",
-      value: "Patients find the care that applies to them and move straight on to booking, in the scheduling system the practice already uses.",
+      built:
+        "Separate Services and Conditions pages, real photography of the practice, and a dedicated Booking page with booking links throughout.",
+      value:
+        "Patients find the care that applies to them and move straight on to booking, in the scheduling system the practice already uses.",
     },
-    colors: { bg: "#2f3d4c", deep: "#243140", ink: "#202d3c", soft: "#f7f4ef", accent: "#d6b56e", on: "#f7f4ef" },
+    colors: {
+      bg: "#2f3d4c",
+      deep: "#243140",
+      ink: "#202d3c",
+      soft: "#f7f4ef",
+      accent: "#d6b56e",
+      on: "#f7f4ef",
+    },
     accentNeedsDarkening: true,
     caseStudy: {
       metaDescription:
@@ -37,9 +46,18 @@ export const projects = [
         "New patients needed to understand the care on offer, get to know the provider and book without hunting for the link.",
       ],
       decisions: [
-        ["An identity that fits the practice today", "A deep navy and warm gold palette, confident type and real photography of the practice, in place of generic imagery."],
-        ["Clear patient journeys", "Separate Services and Conditions pages let patients find what applies to them, then move straight on to booking."],
-        ["Booking that’s easy to find", "A dedicated Booking page and booking links throughout hand patients to the practice’s existing scheduling system."],
+        [
+          "An identity that fits the practice today",
+          "A deep navy and warm gold palette, confident type and real photography of the practice, in place of generic imagery.",
+        ],
+        [
+          "Clear patient journeys",
+          "Separate Services and Conditions pages let patients find what applies to them, then move straight on to booking.",
+        ],
+        [
+          "Booking that’s easy to find",
+          "A dedicated Booking page and booking links throughout hand patients to the practice’s existing scheduling system.",
+        ],
       ],
       features: [
         "A Booking page that hands off to the practice’s patient scheduling system (ChiroTouch)",
@@ -49,7 +67,13 @@ export const projects = [
         "Technical SEO: structured data for the practice and its services, and a sitemap",
         "Built with accessibility in mind, including reduced-motion support and accessible labels",
       ],
-      did: ["Website redesign", "Design", "Development", "Responsive build", "Technical SEO"],
+      did: [
+        "Website redesign",
+        "Design",
+        "Development",
+        "Responsive build",
+        "Technical SEO",
+      ],
     },
   },
   {
@@ -68,10 +92,19 @@ export const projects = [
     // Featured Work (homepage): the need, the answer and its practical value. No results or metrics.
     feature: {
       need: "A shop with a big personality and customers who speak English and Spanish, who should be able to book with the barber they want.",
-      built: "A language switch for the whole website, a profile and booking link for each barber, and real haircut photography in place of stock images.",
-      value: "Every customer can read about services and book in the language they’re most comfortable with, and the website feels like the shop.",
+      built:
+        "A language switch for the whole website, a profile and booking link for each barber, and real haircut photography in place of stock images.",
+      value:
+        "Every customer can read about services and book in the language they’re most comfortable with, and the website feels like the shop.",
     },
-    colors: { bg: "#080808", deep: "#000000", ink: "#080808", soft: "#f7f5f1", accent: "#d71920", on: "#f7f5f1" },
+    colors: {
+      bg: "#080808",
+      deep: "#000000",
+      ink: "#080808",
+      soft: "#f7f5f1",
+      accent: "#d71920",
+      on: "#f7f5f1",
+    },
     visitOnWhite: true,
     caseStudy: {
       metaDescription:
@@ -83,9 +116,18 @@ export const projects = [
         "The website needed to feel like the shop, show real cuts, introduce each barber and make booking effortless in either language.",
       ],
       decisions: [
-        ["Built for the shop’s customers", "A language switch changes the whole website between English and Spanish, so every visitor can read about services and book in the language they’re most comfortable with."],
-        ["Editorial type, real cuts", "Oversized editorial typography and a black-and-red palette carry the shop’s confidence, while real haircut photography does the persuading."],
-        ["Every barber, front and center", "Each barber has a profile with their own booking link, so customers can book with the barber they want."],
+        [
+          "Built for the shop’s customers",
+          "A language switch changes the whole website between English and Spanish, so every visitor can read about services and book in the language they’re most comfortable with.",
+        ],
+        [
+          "Editorial type, real cuts",
+          "Oversized editorial typography and a black-and-red palette carry the shop’s confidence, while real haircut photography does the persuading.",
+        ],
+        [
+          "Every barber, front and center",
+          "Each barber has a profile with their own booking link, so customers can book with the barber they want.",
+        ],
       ],
       features: [
         "An English and Spanish language switch across the whole website",
@@ -96,7 +138,14 @@ export const projects = [
         "Scroll animation that respects reduced-motion settings",
         "Technical SEO: structured data with opening hours and booking, and a sitemap",
       ],
-      did: ["New website", "Design", "Development", "Bilingual content setup", "Responsive build", "Technical SEO"],
+      did: [
+        "New website",
+        "Design",
+        "Development",
+        "Bilingual content setup",
+        "Responsive build",
+        "Technical SEO",
+      ],
     },
   },
   {
@@ -115,10 +164,19 @@ export const projects = [
     // Featured Work (homepage): the need, the answer and its practical value. No results or metrics.
     feature: {
       need: "A website as polished as the appointment itself: one that shows the stylist’s work and prepares new clients before their first visit.",
-      built: "A Lookbook, New Clients and Policies pages, booking links to the studio’s booking site and the Hair Edit, a curated product page that links to her Amazon storefront.",
-      value: "Once it launches, new clients will arrive knowing what to expect, and the products she recommends are one click away.",
+      built:
+        "A Lookbook, New Clients and Policies pages, booking links to the studio’s booking site and the Hair Edit, a curated product page that links to her Amazon storefront.",
+      value:
+        "Once it launches, new clients will arrive knowing what to expect, and the products she recommends are one click away.",
     },
-    colors: { bg: "#29211e", deep: "#181514", ink: "#211c1a", soft: "#f5f0e9", accent: "#e4bec5", on: "#f8f4ef" },
+    colors: {
+      bg: "#29211e",
+      deep: "#181514",
+      ink: "#211c1a",
+      soft: "#f5f0e9",
+      accent: "#e4bec5",
+      on: "#f8f4ef",
+    },
     accentNeedsDarkening: true,
     caseStudy: {
       metaDescription:
@@ -130,9 +188,18 @@ export const projects = [
         "It had to show the stylist’s work, prepare new clients for their first visit and point them to the products she recommends.",
       ],
       decisions: [
-        ["Editorial luxury", "Elegant display type, a black-and-blush palette and generous photography make the website feel like the salon experience."],
-        ["Ready before the first visit", "New Clients and Policies pages answer the questions a first appointment raises, before anyone books."],
-        ["A lookbook, not a grid", "A dedicated Lookbook presents the stylist’s work like a portfolio."],
+        [
+          "Editorial luxury",
+          "Elegant display type, a black-and-blush palette and generous photography make the website feel like the salon experience.",
+        ],
+        [
+          "Ready before the first visit",
+          "New Clients and Policies pages answer the questions a first appointment raises, before anyone books.",
+        ],
+        [
+          "A lookbook, not a grid",
+          "A dedicated Lookbook presents the stylist’s work like a portfolio.",
+        ],
       ],
       features: [
         "Booking links that hand off to the studio’s own booking site (Square)",
@@ -153,42 +220,81 @@ export const projects = [
     kind: "New website",
     status: "Live",
     year: "2026",
-    url: "https://sunsistersspraytanning.com",
+    url: "https://www.sunsistersspraytanning.com",
     region: "charlotte",
     short:
-      "A warm, soft-toned website that gives a new, sister-owned Charlotte mobile spray tanning business a polished online presence as it gets ready to launch.",
-    // Featured Work (homepage): the need, the answer and its practical value. No results or metrics.
+      "An editorial-inspired website with a custom visual identity for a sister-owned mobile spray tanning business in Charlotte, NC.",
     feature: {
-      need: "A new business still getting established, which needed to look as professional as the service it’s building.",
-      built: "Service sections, a clear explanation of how mobile appointments will work, and a layout ready for professional photography and online booking.",
-      value: "The business has a polished presence now, with room to switch on booking and new photography when it’s ready. Booking isn’t active yet.",
+      need: "A new mobile spray tanning business needed a distinctive online presence that would establish its identity ahead of launch.",
+      built:
+        "A custom visual identity, expressive typography, art-directed imagery and a responsive website with thoughtfully integrated motion.",
+      value:
+        "A recognizable brand and professional online presence that introduces the business, explains its services and prepares customers for future appointments.",
     },
-    colors: { bg: "#e9ddcc", deep: "#d9c7ae", ink: "#3b3129", soft: "#f7f1e8", accent: "#b7865a", on: "#3b3129" },
+    colors: {
+      bg: "#A18D7B",
+      deep: "#806B58",
+      ink: "#493526",
+      soft: "#F5EFE7",
+      accent: "#B99A62",
+      on: "#493526",
+    },
     light: true,
     caseStudy: {
       metaDescription:
-        "A warm, polished website for a new, sister-owned mobile spray tanning business in Charlotte, NC, built and ready to grow with the business.",
+        "Explore the custom visual identity, editorial website design and responsive development behind Sun Sisters, a mobile spray tanning business in Charlotte, NC.",
       summary:
-        "A warm, polished online presence for a new, sister-owned mobile spray tanning business in Charlotte.",
+        "A distinctive visual identity and editorial-inspired digital experience for a new mobile spray tanning business.",
       brief: [
-        "Sun Sisters is a new business that’s still getting established.",
-        "The owners needed a website that looks as professional as the service they’re building, and that can grow with them as they prepare to launch.",
+        "Sun Sisters needed to establish a recognizable identity and professional online presence ahead of its business launch.",
+        "The goal was to create an experience that felt personal, confident and refined while clearly communicating the convenience of mobile spray tanning.",
       ],
       decisions: [
-        ["Soft, boutique warmth", "A soft neutral palette, elegant typography and lifestyle imagery suit a personal, mobile service."],
-        ["Explaining a mobile service", "Service sections and a clear explanation of how appointments will work, because the service comes to the client."],
-        ["Ready to grow", "Sections are ready for professional photography and online booking when the business is ready for them."],
+        [
+          "A distinctive visual identity",
+          "A custom wordmark, warm neutral palette, textured backgrounds and expressive serif typography create a cohesive and recognizable brand.",
+        ],
+        [
+          "Editorial art direction",
+          "Oversized typography, layered imagery and split-color compositions give the website a personality that extends beyond a traditional beauty service website.",
+        ],
+        [
+          "Designed for every screen",
+          "Desktop and mobile compositions were individually considered, with imagery, typography and layouts adapted to each experience.",
+        ],
+        [
+          "Motion with purpose",
+          "Entrance animations, scroll-driven interactions and transitions reinforce the visual identity while respecting reduced-motion preferences.",
+        ],
+        [
+          "Preparing for launch",
+          "Dedicated service, booking and educational pages establish a foundation that can support the business as it begins accepting appointments.",
+        ],
       ],
       features: [
-        "A responsive website, built and deployed",
-        "Service sections and an explanation of how appointments will work",
-        "Online booking: planned, not yet active",
-        "Photography: current images are placeholders until professional photos are ready",
+        "Custom wordmark and visual identity",
+        "Art-directed website imagery",
+        "Responsive desktop and mobile compositions",
+        "Custom entrance and scroll-driven animations",
+        "Dedicated services and pricing page",
+        "Spray tan preparation and aftercare resources",
+        "Booking experience prepared for future scheduling integration",
+        "Technical SEO foundations and social sharing metadata",
+        "Accessibility considerations and reduced-motion support",
       ],
-      did: ["New website", "Design", "Development", "Responsive build"],
-      note: "The business is still preparing to launch. Booking isn’t active yet, and new photography will update the presentation.",
-      featuresHeading: "What’s built, and what’s next",
-      featuresIntro: "The website is built and live. Some features are waiting on the business, and we say so.",
+      did: [
+        "Visual identity",
+        "Art direction",
+        "Website design",
+        "Development",
+        "Responsive design",
+        "Motion design",
+        "Technical SEO",
+      ],
+      note: "The website is live ahead of the official business launch. Online appointment scheduling will be activated when the business is ready to accept bookings.",
+      featuresHeading: "Built with intention",
+      featuresIntro:
+        "From the visual identity to the underlying development, every element was considered as part of a cohesive digital experience.",
     },
   },
   {
@@ -207,10 +313,19 @@ export const projects = [
     // Featured Work (homepage): the need, the answer and its practical value. No results or metrics.
     feature: {
       need: "Training times that athletes and families can trust, without a second schedule for the staff to keep up to date.",
-      built: "A schedule that reads straight from the facility’s Google Calendar, and paths to coaches, the schedule and joining from the home page.",
-      value: "Staff update the calendar they already use, and the website stays in step with it.",
+      built:
+        "A schedule that reads straight from the facility’s Google Calendar, and paths to coaches, the schedule and joining from the home page.",
+      value:
+        "Staff update the calendar they already use, and the website stays in step with it.",
     },
-    colors: { bg: "#0b2f63", deep: "#050505", ink: "#050505", soft: "#f5f5f5", accent: "#145fc2", on: "#f5f5f5" },
+    colors: {
+      bg: "#0b2f63",
+      deep: "#050505",
+      ink: "#050505",
+      soft: "#f5f5f5",
+      accent: "#145fc2",
+      on: "#f5f5f5",
+    },
     visitOnWhite: true,
     caseStudy: {
       metaDescription:
@@ -222,9 +337,18 @@ export const projects = [
         "The website needed to capture the energy of the room, make training times easy to trust and give athletes and parents clear next steps, without adding a second schedule for the staff to maintain.",
       ],
       decisions: [
-        ["The energy of the room", "Strong condensed type, a black-and-blue palette and real wrestling imagery."],
-        ["One schedule, managed in one place", "The website schedule reads straight from the facility’s Google Calendar, so a change in the calendar shows up on the website."],
-        ["Clear paths for athletes and families", "Coaches, the schedule and joining are each one step from the home page."],
+        [
+          "The energy of the room",
+          "Strong condensed type, a black-and-blue palette and real wrestling imagery.",
+        ],
+        [
+          "One schedule, managed in one place",
+          "The website schedule reads straight from the facility’s Google Calendar, so a change in the calendar shows up on the website.",
+        ],
+        [
+          "Clear paths for athletes and families",
+          "Coaches, the schedule and joining are each one step from the home page.",
+        ],
       ],
       features: [
         "A schedule that reads from the facility’s Google Calendar",
@@ -232,13 +356,21 @@ export const projects = [
         "Coaches, Schedule, Join the Room and Contact pages",
         "Technical SEO: structured data for the facility and a sitemap",
       ],
-      did: ["New website", "Design", "Development", "Calendar integration", "Responsive build", "Technical SEO"],
+      did: [
+        "New website",
+        "Design",
+        "Development",
+        "Calendar integration",
+        "Responsive build",
+        "Technical SEO",
+      ],
       calendar: true,
     },
   },
 ];
 
-export const getProject = (slug) => projects.find((project) => project.slug === slug);
+export const getProject = (slug) =>
+  projects.find((project) => project.slug === slug);
 
 export const projectHref = (project) => `/work/${project.slug}`;
 
