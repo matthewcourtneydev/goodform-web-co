@@ -11,8 +11,8 @@ export default function Pricing() {
           <p className="lab">Services &amp; Pricing</p>
           <h2 id="price-h">Professional work, priced for small businesses.</h2>
           <p>
-            Every project is different, so every project gets its own fixed-price proposal. These ranges show where most
-            websites land.
+            A website should be within reach of a small business. Get a custom design that works with the tools you
+            already use, without paying for more than you need.
           </p>
           <div className={styles.acts}>
             <Button href="/contact" cta="get_proposal" ctaLocation="home_pricing">
@@ -25,11 +25,11 @@ export default function Pricing() {
           <ArtSlot id="HOME-PRICE" className={styles.art} sizes="(max-width: 900px) 300px, 420px" />
         </div>
         <div>
-          <p className="lab">Typical investment</p>
+          <p className="lab">Starting prices</p>
           <PriceLedger />
           <p className={styles.note}>
-            Ranges are a guide, not packages or limits. Your proposal sets out exactly what’s included, and the price only
-            changes if the scope does. Flexible payment arrangements are available.
+            Your proposal sets the fixed price for your project. Pay in full up front or split it 50/50, with the
+            balance due before launch. Domain, hosting and third-party fees are separate.
           </p>
         </div>
       </div>

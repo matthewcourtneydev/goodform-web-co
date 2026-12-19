@@ -22,7 +22,7 @@ export const articles = [
     title: "How much does a small-business website cost?",
     shortTitle: "Website costs",
     description:
-      "What you’re actually paying for, typical price ranges and what a good proposal should tell you.",
+      "What you’re actually paying for, starting prices and what a good proposal should tell you.",
     category: "Working with a web designer",
     readingTime: "8 min read",
     status: "draft",

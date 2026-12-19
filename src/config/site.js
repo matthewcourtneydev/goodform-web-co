@@ -9,7 +9,7 @@ export const site = {
   name: "Goodform Web Co.",
   tagline: "Thoughtful websites. Built with purpose.",
   description:
-    "Goodform Web Co. designs and builds custom websites for small businesses in Charlotte, NC and beyond, with a clear, fixed-price proposal from the start.",
+    "Custom websites for small businesses from $100. Goodform Web Co. is based in Charlotte, NC, and builds around your existing tools with a fixed-price proposal.",
   email: "hello@goodformwebco.com",
   founder: "Matthew Courtney",
   basedIn: "Charlotte, NC",

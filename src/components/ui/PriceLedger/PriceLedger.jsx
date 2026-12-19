@@ -1,7 +1,7 @@
 import { priceRanges } from "@/data/services";
 import styles from "./PriceLedger.module.scss";
 
-// The approved price ranges as a ruled typographic list (not cards).
+// The approved starting prices as a ruled typographic list (not cards).
 export default function PriceLedger({ compact = false }) {
   return (
     <dl className={`${styles.ledger} ${compact ? styles.compact : ""}`}>

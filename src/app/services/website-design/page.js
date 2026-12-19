@@ -12,14 +12,14 @@ import BrowserFrame from "@/components/ui/Frames/BrowserFrame";
 import PhoneFrame from "@/components/ui/Frames/PhoneFrame";
 import ServiceJsonLd from "@/components/services/ServiceJsonLd";
 import { getProject, projectHref, shot } from "@/data/projects";
-import { typicalWebsiteRange } from "@/data/services";
+import { websiteStartingPrice } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./page.module.scss";
 
 export const metadata = pageMetadata({
   title: "Website Design",
   description:
-    "Custom website design for small businesses: responsive, fast and built with accessibility in mind, with technical SEO set up as standard. Most new websites cost $500–$2,500.",
+    `Custom website design for small businesses from ${websiteStartingPrice}. Responsive design, technical SEO and connections to the tools you already use.`,
   path: "/services/website-design",
 });
 
@@ -27,7 +27,7 @@ const included = [
   "Custom design, made for your business",
   "Responsive layouts for phones, tablets and desktops",
   "Technical SEO setup: titles, descriptions, sitemap and structured data where it helps",
-  "A contact form with spam protection",
+  "A spam-protected contact form, where appropriate",
   "Built with accessibility in mind: clear structure, keyboard focus and readable contrast",
   "Fast-loading pages and optimized images",
   "Help with your domain and launch",
@@ -64,12 +64,22 @@ const faqs = [
     ),
   },
   {
+    q: "Can I keep my current booking or ordering system?",
+    a: (
+      <p>
+        Absolutely. We can connect your existing tools, such as
+        Square or Booksy, where their features allow it. You keep
+        managing your business the way you already do.
+      </p>
+    ),
+  },
+  {
     q: "Do you use templates or website builders?",
     a: (
       <p>
-        No. Every Goodform website is designed for the business
-        and built with standard, modern web technology, so it’s
-        fast and yours to keep.
+        Our new websites are custom designed and built with
+        standard web technology. We can also redesign an existing
+        builder site if that’s the right fit for your business.
       </p>
     ),
   },
@@ -173,8 +183,8 @@ export default function WebsiteDesignPage() {
 
             <p className="ph-lead">
               A custom website that looks and feels like your
-              business, designed and built from scratch for the
-              people you serve.
+              business. Designed for your customers, and connected
+              to the booking, ordering or other tools you already use.
             </p>
 
             <div className="cacts">
@@ -192,7 +202,7 @@ export default function WebsiteDesignPage() {
             </div>
 
             <p className="pline">
-              Most new websites: <b>{typicalWebsiteRange}</b>,
+              Custom websites from <b>{websiteStartingPrice}</b>,
               with a fixed-price proposal.
             </p>
           </div>
@@ -239,8 +249,8 @@ export default function WebsiteDesignPage() {
             id="inc-h"
             title="Every website includes"
           >
-            The essentials, done properly. No templates, and
-            nothing you’ll need to pay to unlock later.
+            The essentials, done properly. Custom design at every
+            price, with no required subscription to us.
           </SectionHeader>
 
           <CheckList items={included} />

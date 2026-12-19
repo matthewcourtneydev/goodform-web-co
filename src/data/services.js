@@ -6,7 +6,7 @@ export const services = [
     slug: "website-design",
     href: "/services/website-design",
     title: "Website Design",
-    summary: "Custom websites for new and growing businesses.",
+    summary: "Affordable, custom websites that feel like your business.",
     shelf: {
       image: illustrations.servicesHero,
       alt: "The Goodform otter building a website at a workbench",
@@ -16,7 +16,7 @@ export const services = [
     slug: "custom-development",
     href: "/services/custom-development",
     title: "Custom Development",
-    summary: "Booking, schedules, directories and tools built around how you work.",
+    summary: "Connect the tools you already use, or build something new when you need it.",
     shelf: {
       image: illustrations.whatDevelopment,
       alt: "The Goodform otter working on code at a laptop",
@@ -26,7 +26,7 @@ export const services = [
     slug: "website-redesign",
     href: "/services/website-redesign",
     title: "Website Redesign",
-    summary: "A fresh website that reflects your business today.",
+    summary: "A fresh website that keeps the tools and content that already work.",
     shelf: {
       image: illustrations.whatBranding,
       alt: "The Goodform otter painting at an easel",
@@ -36,7 +36,7 @@ export const services = [
     slug: "hosting-and-support",
     href: "/services/hosting-and-support",
     title: "Hosting & Support",
-    summary: "Hosting at cost, and help when you need it. No subscription.",
+    summary: "Hosting at cost, with help after launch. No required subscription.",
     shelf: {
       image: illustrations.whatSupport,
       alt: "The Goodform otter on a support call with a laptop",
@@ -44,45 +44,43 @@ export const services = [
   },
 ];
 
-// Public price ranges (owner decision D-1, 2026-12-03). Ranges are a guide,
-// not packages, minimums or maximums. Add-on prices stay internal.
+// Public starting prices. Every project receives a fixed-price proposal.
+// Keep specialized development individually scoped rather than listing add-ons.
+export const websiteStartingPrice = "$100";
 export const priceRanges = [
   {
     id: "simple",
-    title: "Simple website",
+    title: "Single-page website",
     description:
-      "A focused site of one page or a few sections: who you are, what you offer and how to reach you.",
-    suits: "A new business, a single service or an event. One page or a few sections.",
-    range: "$500–$750",
+      "A custom page introducing your business, services and how to get in touch, book or order.",
+    suits: "A small shop, a new business or a business with a simple online presence.",
+    range: websiteStartingPrice,
   },
   {
     id: "small-business",
-    title: "Small-business website",
+    title: "Multi-page website",
     description:
-      "A complete website of several pages, built around your services, your work and how customers contact or book you.",
-    suits: "Most established small businesses: services, work, about, contact and booking.",
-    range: "$750–$1,500",
+      "Separate pages for your services, about, work and contact, connected to the tools you already use.",
+    suits: "Businesses that need more room to explain their services or show their work.",
+    range: "$250",
   },
   {
     id: "expanded",
     title: "Expanded business website",
-    description: "More pages and content, reusable page templates and room to grow.",
-    suits: "Businesses with more to say: more pages, reusable templates, room to grow.",
-    range: "$1,500–$2,500",
+    description: "A more extensive website with dedicated service pages, richer content and more involved navigation.",
+    suits: "Established businesses with many services or more information to organize.",
+    range: "$500",
   },
   {
     id: "custom",
-    title: "Custom solutions",
+    title: "Custom development",
     description:
-      "Booking, schedules, directories, storefronts and tools built around how your business works.",
-    suits: "Booking, schedules, directories, storefronts, member areas and custom tools.",
+      "Specialized integrations and features where existing software doesn't cover your needs.",
+    suits: "Projects with unique functionality or more complex requirements.",
     range: "Individually quoted",
     quoted: true,
   },
 ];
-
-// Summary line used on service pages.
-export const typicalWebsiteRange = "$500–$2,500";
 
 // The four-step process (confirmed). `detail` is the homepage wording;
 // `short` is used on service pages.
@@ -90,9 +88,9 @@ export const processSteps = [
   {
     title: "We Talk",
     detail:
-      "A relaxed conversation about your business, your customers and what your website needs to do. Then you get a clear, fixed-price proposal.",
+      "A relaxed conversation about your business, your customers and the tools you already use. Then you get a clear, fixed-price proposal.",
     short:
-      "We learn about your business and what the website needs to do, then send a fixed-price proposal.",
+      "We learn about your business and existing tools, then send a fixed-price proposal.",
   },
   {
     title: "Plan & Design",

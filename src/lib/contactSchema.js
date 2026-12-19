@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { budgetOptions, formSources, serviceOptions } from "@/data/contactOptions";
+import { acceptedBudgetOptions, formSources, serviceOptions } from "@/data/contactOptions";
 
 // Zod's optional speed-up probes for `new Function`, which the site's
 // Content-Security-Policy forbids; the browser reports every probe as a CSP
@@ -23,7 +23,7 @@ export const contactSchema = z.object({
   business: z.string().trim().max(150).optional().default(""),
   service: z.enum(values(serviceOptions), { error: fieldMessages.service }),
   budget: z
-    .enum([...values(budgetOptions), ""])
+    .enum([...values(acceptedBudgetOptions), ""])
     .optional()
     .default(""),
   location: z.string().trim().max(120).optional().default(""),

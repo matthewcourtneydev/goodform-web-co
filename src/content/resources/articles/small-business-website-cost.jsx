@@ -18,8 +18,8 @@ export default function SmallBusinessWebsiteCost() {
 
       <h2 id="the-short-answer">The short answer</h2>
       <p>
-        For a custom website from a small studio, here’s where Goodform projects typically land. Every project still gets
-        its own fixed-price proposal.
+        These are Goodform’s starting prices for custom website design. Every project gets its own fixed-price proposal,
+        based on what the business actually needs.
       </p>
       <PriceLedger compact />
 
@@ -49,8 +49,9 @@ export default function SmallBusinessWebsiteCost() {
 
       <h2 id="costs-after-launch">Costs after launch</h2>
       <p>
-        Plan for your domain and hosting, which you can pay directly or have managed at cost. Help with updates can be paid
-        as needed rather than by subscription.
+        Plan for domain registration, hosting and any third-party software you use. You can keep your existing tools
+        rather than paying to replace them. For sites we build or redesign, reasonable minor updates and website reporting
+        are included; larger changes and optional maintenance plans are quoted separately.
       </p>
 
       <h2 id="questions-to-ask">Questions to ask</h2>

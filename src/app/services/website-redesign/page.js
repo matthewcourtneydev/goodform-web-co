@@ -13,14 +13,14 @@ import BrowserFrame from "@/components/ui/Frames/BrowserFrame";
 import PhoneFrame from "@/components/ui/Frames/PhoneFrame";
 import ServiceJsonLd from "@/components/services/ServiceJsonLd";
 import { getProject, projectHref, shot } from "@/data/projects";
-import { typicalWebsiteRange } from "@/data/services";
+import { websiteStartingPrice } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./page.module.scss";
 
 export const metadata = pageMetadata({
   title: "Website Redesign",
   description:
-    "A website redesign for small businesses that have grown or changed: keep what works, rebuild the rest. Most redesigns cost $500–$2,500.",
+    `Affordable website redesigns from ${websiteStartingPrice}. Keep your domain, content and existing booking or ordering tools while improving your site’s design and usability.`,
   path: "/services/website-redesign",
 });
 
@@ -28,7 +28,7 @@ const keep = [
   "Your name, reputation and the details customers rely on",
   "Content that still works, reorganized where it helps",
   "Your domain, with old page addresses redirected",
-  "Integrations you’re happy with, like booking",
+  "Booking, ordering and other tools you’re happy with",
 ];
 
 const improve = [
@@ -82,7 +82,7 @@ export default function WebsiteRedesignPage() {
               </Button>
             </div>
             <p className="pline">
-              Redesigns follow the same ranges as new websites: <b>{typicalWebsiteRange}</b> for most.
+              Redesigns follow the same pricing approach as new websites, starting at <b>{websiteStartingPrice}</b>.
             </p>
           </div>
           <figure className={styles.fig}>

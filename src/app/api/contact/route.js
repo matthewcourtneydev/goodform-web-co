@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { contactSchema } from "@/lib/contactSchema";
-import { budgetOptions, labelFor, serviceOptions } from "@/data/contactOptions";
+import { acceptedBudgetOptions, labelFor, serviceOptions } from "@/data/contactOptions";
 import { allowedTurnstileHostnames, isJsonContentType } from "@/lib/contactRequest";
 
 export const runtime = "nodejs";
@@ -366,7 +366,7 @@ export async function POST(request) {
         <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
         <p><strong>Business:</strong> ${escapeHtml(data.business || "Not provided")}</p>
         <p><strong>Service:</strong> ${escapeHtml(labelFor(serviceOptions, data.service))}</p>
-        <p><strong>Budget:</strong> ${escapeHtml(labelFor(budgetOptions, data.budget) || "Not provided")}</p>
+        <p><strong>Budget:</strong> ${escapeHtml(labelFor(acceptedBudgetOptions, data.budget) || "Not provided")}</p>
         <p><strong>Location:</strong> ${escapeHtml(data.location || "Not provided")}</p>
         <h3>Project Description</h3>
         <p style="white-space: pre-wrap;">${escapeHtml(data.description)}</p>
