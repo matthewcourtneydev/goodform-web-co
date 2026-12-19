@@ -11,14 +11,14 @@ import styles from "./page.module.scss";
 export const metadata = pageMetadata({
   title: "Hosting & Support",
   description:
-    "Hosting in your own account or managed at cost, and website support paid as needed. No mandatory subscription and no minimum term.",
+    "Domain and hosting at cost, reasonable minor website updates and reporting included. Larger changes quoted separately, with no required subscription.",
   path: "/services/hosting-and-support",
 });
 
 const terms = [
-  ["As needed", "Pay only for the help you ask for"],
+  ["Minor updates included", "Within reasonable limits"],
   ["No subscription", "Nothing to cancel"],
-  ["No minimum term", "Use it once or often"],
+  ["Larger changes", "Discussed and quoted first"],
   [
     "Best effort",
     "We respond as quickly as we can. Response times aren’t guaranteed.",
@@ -32,23 +32,19 @@ const heroFacts = [
   ],
   [
     "Support as needed",
-    "Ask when something comes up. No subscription.",
+    "Minor updates included within reasonable limits.",
   ],
   ["Your code is yours", "Once the final payment is made."],
 ];
 
 const supportServices = [
-  "Routine dependency updates",
-  "Uptime monitoring",
-  "Technical support",
-  "Minor content updates",
-  "Periodic SEO health checks",
-  "Periodic performance checks",
-  "Analytics reporting",
+  "Small copy, photo and business-hours updates",
+  "Help with issues in the website and its existing integrations",
+  "Regular website metrics and reporting, where analytics are available",
 ];
 
 const ownership = [
-  ["Your domain", "Registered in your name wherever possible."],
+  ["Your domain", "Keep your existing domain or register a new one in your name at cost."],
   ["Your custom code", "Yours once the final payment is made."],
   ["Your hosting account", "Yours, if you choose your own account."],
   [
@@ -81,8 +77,20 @@ const faqs = [
     q: "Do you offer ongoing monitoring or reporting?",
     a: (
       <p>
-        Yes, as a separate arrangement with a defined scope and fee. It
-        isn’t included automatically with hosting.
+        We provide regular website metrics and reporting, where analytics
+        are available, at no additional charge for sites we build or redesign. Optional
+        maintenance plans for larger, data-driven projects are
+        scoped separately.
+      </p>
+    ),
+  },
+  {
+    q: "Is a domain included?",
+    a: (
+      <p>
+        Domain registration is separate. If you already have a domain,
+        we can connect it. If you need one, you can register it yourself
+        or we can help arrange it at the provider’s actual cost.
       </p>
     ),
   },
@@ -119,8 +127,9 @@ export default function HostingSupportPage() {
             <h1 className="ph1">Hosting &amp; Support</h1>
 
             <p className="ph-lead">
-              Two separate things, both on your terms: hosting at cost,
-              and help when you need it. No mandatory subscription.
+              Your website should be yours, with no required maintenance
+              subscription. Hosting is at cost, and help with reasonable
+              minor updates is included.
             </p>
 
             <ul className={styles.facts}>
@@ -205,8 +214,9 @@ export default function HostingSupportPage() {
             <h2 id="su-h">Support, when you need it</h2>
 
             <p className="ph-lead">
-              Paid as needed. No subscription, no minimum term. Ask
-              when something comes up, and we’ll quote it first.
+              For websites we build or redesign, reasonable minor
+              updates and help with issues are included. No required
+              subscription. Larger changes are quoted separately.
             </p>
 
             <ul className={styles.terms}>
@@ -220,11 +230,11 @@ export default function HostingSupportPage() {
           </div>
 
           <div>
-            <h3>Available services</h3>
+            <h3>Included after launch</h3>
 
             <p className={styles.sub}>
-              Separate from hosting. Ongoing monitoring and reporting
-              need an arrangement we define together.
+              Optional ongoing maintenance plans are available for larger,
+              data-driven projects that need dedicated management.
             </p>
 
             <CheckList columns={1} items={supportServices} />

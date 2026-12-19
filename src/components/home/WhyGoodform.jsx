@@ -48,7 +48,7 @@ export default function WhyGoodform() {
           <h3>Your website, your choice</h3>
           <p>
             You receive your website’s custom code once the final payment is made, and there’s no mandatory subscription.
-            Host it yourself, or let us manage hosting at cost.
+            Host it yourself, or let us manage hosting at cost. Reasonable minor updates after launch are included.
           </p>
         </div>
       </div>

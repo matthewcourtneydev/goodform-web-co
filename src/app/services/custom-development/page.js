@@ -16,7 +16,7 @@ import styles from "./page.module.scss";
 export const metadata = pageMetadata({
   title: "Custom Development",
   description:
-    "Booking, schedules, member sign-ups, directories and tools built around how your business already works. Custom work is individually quoted.",
+    "Connect existing booking, ordering and scheduling tools to your website. Specialized custom development is individually quoted when your business needs more.",
   path: "/services/custom-development",
 });
 
@@ -106,9 +106,9 @@ const faqs = [
     q: "Can you connect my website to tools I already use?",
     a: (
       <p>
-        Usually, yes. Calendars, booking platforms, membership
-        software and spreadsheets are common starting points.
-        We’ll check what your tools allow before quoting.
+        Usually, yes. Square, Booksy, Google Calendar and Google
+        Sheets are examples of tools we can work with, where their
+        features allow it. We’ll check what’s practical before quoting.
       </p>
     ),
   },
@@ -116,9 +116,9 @@ const faqs = [
     q: "Do you build online stores?",
     a: (
       <p>
-        Sometimes. E-commerce is evaluated case by case, because
-        the right answer depends on your products, volume and
-        existing systems.
+        Yes, when it makes sense. We start by looking at your
+        existing ordering, inventory and checkout tools. You may
+        not need a new store or a new system at all.
       </p>
     ),
   },
@@ -161,9 +161,9 @@ export default function CustomDevelopmentPage() {
             <h1 className="ph1">Custom Development</h1>
 
             <p className="ph-lead">
-              When your business needs more than pages: booking,
-              schedules, member sign-ups, directories and tools,
-              built around how you already work.
+              Make your existing tools work with a website that feels
+              like yours. We’ll connect what already works, and
+              develop custom features only when they make sense.
             </p>
 
             <div className="cacts">

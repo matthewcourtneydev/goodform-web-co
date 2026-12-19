@@ -6,7 +6,7 @@ import CheckList from "@/components/ui/CheckList/CheckList";
 import FaqSection from "@/components/ui/FaqSection/FaqSection";
 import ClosingCta from "@/components/ui/ClosingCta/ClosingCta";
 import Button from "@/components/ui/Button/Button";
-import { priceRanges, services } from "@/data/services";
+import { priceRanges, services, websiteStartingPrice } from "@/data/services";
 import ArtSlot from "@/components/ui/ArtSlot/ArtSlot";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./services.module.scss";
@@ -14,35 +14,31 @@ import styles from "./services.module.scss";
 export const metadata = pageMetadata({
   title: "Services & Pricing",
   description:
-    "Website design, custom development, redesigns, and hosting and support for small businesses. Most new websites cost $500–$2,500, with a fixed-price proposal.",
+    `Custom websites for small businesses from ${websiteStartingPrice}. Keep your existing booking and ordering tools, with a fixed-price proposal and no required subscription.`,
   path: "/services",
 });
 
-const extras = [
-  "Online booking setup with the platform you already use",
-  "Galleries, lookbooks and portfolios",
-  "Content you can update yourself",
-  "Bilingual websites",
-  "Product storefronts and online stores, evaluated individually",
-  "Member sign-ups, logins and integrations",
-  "Calculators, directories and custom tools",
+const existingTools = [
+  "Booking and appointment systems, such as Booksy",
+  "Ordering, payments and catalogs, such as Square",
+  "Menus, hours and schedules managed with familiar tools like Google Sheets or Google Calendar",
 ];
 
 const faqs = [
   {
-    q: "Why ranges instead of packages?",
-    a: <p>Small businesses rarely fit a package. Ranges give you an honest idea of cost, and your proposal sets the exact price for what you actually need.</p>,
+    q: "How much will my website cost?",
+    a: <p>Our starting prices give you a clear idea of cost. We’ll talk through your needs and give you a fixed-price proposal before work starts. You won’t pay for features you don’t need.</p>,
   },
   {
     q: "What’s included in every new website?",
-    a: <p>Custom design, a responsive build for phones, tablets and desktops, technical SEO setup, a contact form with spam protection and help with launch.</p>,
+    a: <p>Custom design, a responsive build for phones, tablets and desktops, technical SEO setup, accessibility-minded development, help with launch and a spam-protected contact form where appropriate.</p>,
   },
   {
     q: "Is there a monthly fee?",
     a: (
       <p>
-        No mandatory subscription. You can host the website in your own account, or we can manage hosting for you at the
-        provider’s cost. Support is available when you need it, paid as needed.{" "}
+        No required Goodform subscription. Domain, hosting and any third-party service costs are separate.
+        Reasonable minor updates and help with issues on sites we build or redesign are included. Larger changes are quoted first.{" "}
         <Link href="/services/hosting-and-support">How hosting and support work</Link>
       </p>
     ),
@@ -53,7 +49,11 @@ const faqs = [
   },
   {
     q: "Can I pay in stages?",
-    a: <p>Yes. Flexible payment arrangements are available, and your proposal sets out the schedule.</p>,
+    a: <p>Yes. Pay in full up front, or split the fixed project price into two equal payments: 50% to start and 50% after the final review, before launch.</p>,
+  },
+  {
+    q: "Do I need a new domain or booking system?",
+    a: <p>No. We can connect your existing domain and work with your booking, ordering or payment tools. If you need a domain, we’ll help you register it in your name at the provider’s actual cost. Third-party fees are separate.</p>,
   },
 ];
 
@@ -66,8 +66,8 @@ export default function ServicesPage() {
             <Breadcrumbs items={[{ name: "Services & Pricing", path: "/services" }]} />
             <h1 className="ph1">Services &amp; Pricing</h1>
             <p className="ph-lead">
-              Custom websites and the tools around them, for small businesses that want something of their own. Every
-              project starts with a conversation and a clear, fixed-price proposal.
+              A website that feels like your business, at a price that makes sense for your business. We design around
+              what you already use, so you don’t have to start over.
             </p>
           </div>
           <div className={styles.heroIll}>
@@ -94,12 +94,12 @@ export default function ServicesPage() {
       <section className="sec bg-paper" id="pricing" aria-labelledby="pr-h">
         <div className="wrap">
           <SectionHeader id="pr-h" title="How pricing works">
-            No packages and no surprises. These ranges show where most projects land. Your proposal sets the exact price for
-            your scope, and it only changes if the scope does.
+            Start with what your business actually needs. These are our starting prices, with custom design included at every
+            level. Your written proposal sets the exact price, and that only changes if we agree to a change in scope.
           </SectionHeader>
           <CompareTable
-            caption="Typical investment by type of project"
-            columns={["Type of project", "Usually suits", "Typical investment"]}
+            caption="Starting prices by type of project"
+            columns={["Type of project", "Usually suits", "Starting price"]}
             rows={priceRanges.map((range) => ({
               title: range.title,
               description: range.description,
@@ -115,16 +115,16 @@ export default function ServicesPage() {
             </div>
             <div>
               <h3>Included as standard</h3>
-              <p>Custom design, a responsive build, technical SEO setup, a spam-protected contact form and help with launch, in every new website.</p>
+              <p>Custom design, responsive layouts, technical SEO, accessibility-minded development, testing and help with launch. A spam-protected contact form where appropriate.</p>
             </div>
             <div>
               <h3>Flexible payments</h3>
-              <p>Flexible payment arrangements are available. Your proposal sets out the schedule, and your custom code is yours once the final payment is made.</p>
+              <p>Pay in full up front, or 50% to start and 50% after your final review, before launch. Your custom code is yours after full payment.</p>
             </div>
           </div>
           <p className={styles.tl}>
-            <b>Timelines.</b> Most websites take two to five weeks, depending on size, content and how quickly feedback comes
-            back. Redesigns follow the same pricing approach as new websites.
+            <b>No hidden subscription.</b> Domain registration, hosting and third-party software fees are separate.
+            We’ll connect your current domain or help you register a new one at cost. Redesigns follow the same pricing approach as new websites.
           </p>
         </div>
       </section>
@@ -132,12 +132,12 @@ export default function ServicesPage() {
       <section className={`bg-sand ${styles.moreSec}`} id="more" aria-labelledby="more-h">
         <div className={`wrap ${styles.more}`}>
           <div>
-            <h2 id="more-h">Also available</h2>
+            <h2 id="more-h">Keep the tools you already use.</h2>
             <p className="ph-lead">
-              Features we add when a project needs them. Each one is scoped and priced in your proposal, so you only pay for
-              what your business will use.
+              You don’t need a new booking system, inventory platform or checkout just to get a better website.
+              We’ll build the online experience around what already works, and quote any more involved integrations or custom development before work begins.
             </p>
-            <CheckList items={extras} className={styles.moreList} />
+            <CheckList items={existingTools} className={styles.moreList} />
           </div>
           <aside className={styles.brandNote}>
             <ArtSlot id="SVC-MORE" className={styles.brandArt} sizes="(max-width: 900px) 240px, 300px" />
